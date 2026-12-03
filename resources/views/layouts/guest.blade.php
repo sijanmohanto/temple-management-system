@@ -43,9 +43,7 @@
                 </div>
 
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-sm temple-btn-maroon">
-                        <i class="bi bi-speedometer2 me-1"></i> {{ __('nav.dashboard') }}
-                    </a>
+                    @include('partials.header-profile-dropdown')
                 @else
                     @if(!request()->routeIs('login'))
                         <a href="{{ route('login') }}" class="btn btn-sm temple-btn-maroon">

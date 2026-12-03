@@ -157,7 +157,7 @@
         </div>
 
         <!-- Password Change Form -->
-        <div class="col-lg-6">
+        <div class="col-lg-6" id="passwordSection">
             <div class="card border-0 shadow-sm rounded-4 h-100">
                 <div class="card-header bg-white py-3 px-4 border-bottom">
                     <h5 class="fw-bold mb-0 text-dark">

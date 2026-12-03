@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             Phase2DemoSeeder::class,
             EventCategorySeeder::class,
             ChartOfAccountsSeeder::class,
+            ServiceCategorySeeder::class,
         ]);
     }
 }

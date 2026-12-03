@@ -38,11 +38,19 @@ class ClassificationSeeder extends Seeder
                 'is_system' => true,
             ],
             [
+                'slug' => 'sevak',
+                'name_en' => 'Temple Sevak',
+                'name_bn' => 'মন্দির সেবক',
+                'description_en' => 'Dedicated temple seva member assisting in sanctum, puja, and deity service.',
+                'description_bn' => 'মন্দির গর্ভগৃহ, দেবসেবা ও পূজানুষ্ঠানে নিবেদিতপ্রাণ সেবক।',
+                'is_system' => true,
+            ],
+            [
                 'slug' => 'volunteer',
-                'name_en' => 'Volunteer / Sevak',
-                'name_bn' => 'মন্দির সেবক / স্বেচ্ছাসেবক',
-                'description_en' => 'Active volunteer assisting in daily puja seva, bhog distribution, and crowd control.',
-                'description_bn' => 'দৈনিক পূজা সেবা, প্রসাদ বিতরণ ও উৎসব ব্যবস্থাপনায় নিবেদিতপ্রাণ সেবক।',
+                'name_en' => 'Volunteer',
+                'name_bn' => 'স্বেচ্ছাসেবক',
+                'description_en' => 'Active volunteer assisting in events, crowd control, prasad distribution, and community support.',
+                'description_bn' => 'উৎসব ব্যবস্থাপনা, শৃঙ্খলা রক্ষা, প্রসাদ বিতরণ ও সার্বিক সহায়তায় নিয়োজিত স্বেচ্ছাসেবক।',
                 'is_system' => true,
             ],
         ];

@@ -94,14 +94,13 @@
                 <table id="complaintsTable" class="table table-hover align-middle w-100">
                     <thead class="table-light">
                         <tr>
-                            <th>{{ __('portal.complaints_module.tracking_number') }}</th>
                             <th>{{ __('portal.complaints_module.complainant') }}</th>
                             <th>{{ __('portal.complaints_module.category') }}</th>
-                            <th>Related To</th>
+                            <th>{{ __('portal.complaints_module.related_to') }}</th>
                             <th>{{ __('portal.complaints_module.assigned_to') }}</th>
-                            <th>{{ __('common.status') }}</th>
-                            <th>Submitted At</th>
-                            <th class="text-end">{{ __('common.actions') }}</th>
+                            <th class="text-center">{{ __('common.status') }}</th>
+                            <th>{{ __('portal.complaints_module.submitted_at') }}</th>
+                            <th class="text-end pe-3">{{ __('common.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -210,7 +209,6 @@ $(document).ready(function () {
             }
         },
         columns: [
-            { data: 'tracking_info', name: 'tracking_number' },
             { data: 'complainant', name: 'complainant_name' },
             { data: 'category_priority', name: 'category' },
             { data: 'related_to', name: 'event_id', orderable: false },
@@ -219,7 +217,7 @@ $(document).ready(function () {
             { data: 'submitted_at', name: 'created_at' },
             { data: 'actions', name: 'actions', orderable: false, searchable: false, className: 'text-end' }
         ],
-        order: [[6, 'desc']],
+        order: [[5, 'desc']],
         pageLength: 15,
         language: {
             search: "_INPUT_",

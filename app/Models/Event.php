@@ -150,6 +150,14 @@ class Event extends Model
     }
 
     /**
+     * Duty assignments scheduled for this event.
+     */
+    public function dutyAssignments(): HasMany
+    {
+        return $this->hasMany(DutyAssignment::class, 'event_id');
+    }
+
+    /**
      * Lifecycle and audit logs for this event.
      */
     public function lifecycleLogs(): HasMany

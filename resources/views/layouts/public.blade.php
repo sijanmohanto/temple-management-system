@@ -141,6 +141,11 @@
                         </li>
                         @auth
                             <li class="nav-item">
+                                <a class="public-nav-link {{ request()->routeIs('dashboard') || request()->routeIs('devotee.dashboard') ? 'active' : '' }}" href="{{ Auth::user()->hasRole('devotee') && !Auth::user()->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']) ? route('devotee.dashboard') : route('dashboard') }}">
+                                    <i class="bi bi-speedometer2 me-1"></i> {{ Auth::user()->hasRole('devotee') && !Auth::user()->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']) ? __('devotee.my_dashboard') : __('nav.dashboard') }}
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="public-nav-link {{ request()->routeIs('public.payments.*') ? 'active' : '' }}" href="{{ route('public.payments.history') }}">
                                     <i class="bi bi-wallet2 me-1"></i> {{ __('portal.public.my_contributions') }}
                                 </a>
@@ -171,9 +176,7 @@
                         <!-- Authentication link for Devotee / Staff / Admin -->
                         <li class="nav-item ms-lg-2">
                             @auth
-                                <a href="{{ Auth::user()->hasRole('devotee') && !Auth::user()->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']) ? route('devotee.dashboard') : route('dashboard') }}" class="btn btn-sm temple-btn-maroon">
-                                    <i class="bi bi-person-circle me-1"></i> {{ Auth::user()->hasRole('devotee') && !Auth::user()->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']) ? __('devotee.my_dashboard') : __('nav.dashboard') }}
-                                </a>
+                                @include('partials.header-profile-dropdown')
                             @else
                                 <a href="{{ route('login') }}" class="btn btn-sm btn-outline-secondary">
                                     <i class="bi bi-box-arrow-in-right me-1"></i> {{ __('portal.public.admin_login') }}

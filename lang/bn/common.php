@@ -111,6 +111,33 @@ return [
     'unauthorized' => 'এই কাজটি করার জন্য আপনার অনুমতি নেই।',
     'unauthorized_access' => 'এই বিভাগে প্রবেশের অনুমতি আপনার নেই।',
 
+    // Navigation & Common UI
+    'dashboard' => 'ড্যাশবোর্ড',
+    'quick_links' => 'প্রয়োজনীয় লিংক',
+    'person' => 'সদস্য / ব্যক্তি',
+    'overview' => 'সারসংক্ষেপ',
+    'pending' => 'অপেক্ষমাণ',
+    'total_records' => 'সর্বমোট রেকর্ড',
+    'validation_error' => 'যাচাইকরণ ত্রুটি',
+    'personal_information' => 'ব্যক্তিগত তথ্য',
+    'description_en' => 'বিবরণ (ইংরেজি)',
+    'description_bn' => 'বিবরণ (বাংলা)',
+
+    // DataTables & Pagination Controls
+    'show' => 'প্রদর্শন',
+    'entries' => 'এন্ট্রি',
+    'showing' => 'প্রদর্শিত',
+    'to' => 'থেকে',
+    'of' => 'এর মধ্যে',
+    'first' => 'প্রথম',
+    'last' => 'শেষ',
+    'next' => 'পরবর্তী',
+    'previous' => 'পূর্ববর্তী',
+    'today' => 'আজ',
+    'previous_week' => 'পূর্ববর্তী সপ্তাহ',
+    'next_week' => 'পরবর্তী সপ্তাহ',
+    'no_duties_scheduled_for_this_day' => 'এই দিনে কোনো সেবা দায়িত্ব নির্ধারিত নেই।',
+
     // Footer
     'copyright' => 'সর্বস্বত্ব সংরক্ষিত।',
     'footer_note' => 'স্বচ্ছ মন্দির প্রশাসন ও ভক্ত সেবায় নিবেদিত।',

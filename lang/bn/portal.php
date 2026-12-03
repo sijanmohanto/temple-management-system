@@ -326,6 +326,8 @@ return [
         'priority' => 'অগ্রাধিকার',
         'assigned_to' => 'নির্ধারিত কর্মকর্তা',
         'unassigned' => 'অনির্ধারিত',
+        'related_to' => 'সংশ্লিষ্ট বিষয় / অনুষ্ঠান',
+        'submitted_at' => 'দাখিলের সময়',
         'description' => 'বিবরণ',
         'attachment' => 'সংযুক্ত নথি/ছবি',
         'admin_response' => 'দাপ্তরিক জবাব',

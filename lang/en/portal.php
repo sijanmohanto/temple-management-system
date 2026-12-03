@@ -282,6 +282,8 @@ return [
         'priority' => 'Priority',
         'assigned_to' => 'Assigned Staff',
         'unassigned' => 'Unassigned',
+        'related_to' => 'Related To',
+        'submitted_at' => 'Submitted At',
         'description' => 'Description',
         'attachment' => 'Attachment',
         'admin_response' => 'Official Admin Response',

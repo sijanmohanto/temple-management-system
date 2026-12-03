@@ -87,12 +87,11 @@ class ComplaintController extends Controller implements HasMiddleware
             $orderDirection = $request->input('order.0.dir', 'desc');
 
             $columnMap = [
-                0 => 'tracking_number',
-                1 => 'complainant_name',
-                2 => 'category',
-                4 => 'assigned_to',
-                5 => 'status',
-                6 => 'created_at',
+                0 => 'complainant_name',
+                1 => 'category',
+                3 => 'assigned_to',
+                4 => 'status',
+                5 => 'created_at',
             ];
 
             if ($orderColumnIndex !== null && isset($columnMap[$orderColumnIndex])) {
@@ -628,21 +627,20 @@ class ComplaintController extends Controller implements HasMiddleware
     {
         $name = e($c->complainant_name);
         $phone = e($c->complainant_phone);
+        $showUrl = route('portal.complaints.show', $c);
+        $avatarUrl = $c->person?->avatar_url ?? asset('assets/images/avatars/avatar-default.svg');
 
-        $html = '<div class="fw-semibold">'.$name.'</div>';
+        $avatarHtml = '<img src="'.e($avatarUrl).'" alt="'.e($name).'" class="rounded-circle object-fit-cover shadow-sm border flex-shrink-0" style="width: 38px; height: 38px; min-width: 38px;">';
 
-        if ($c->person) {
-            $personUrl = route('people.show', $c->person_id);
-            $html .= '<div class="small"><a href="'.$personUrl.'" class="badge bg-success-subtle text-success border text-decoration-none"><i class="bi bi-person-check me-1"></i>'.e($c->person->person_code).'</a></div>';
-        } else {
-            $html .= '<div class="small"><span class="badge bg-light text-muted border">Guest</span></div>';
-        }
+        $infoHtml = '<div>';
+        $infoHtml .= '<div><a href="'.$showUrl.'" class="fw-bold text-dark text-decoration-none hover-primary" title="'.e($c->tracking_number).' - '.e($c->subject).'">'.$name.'</a></div>';
 
         if ($phone) {
-            $html .= '<div class="small text-muted"><i class="bi bi-telephone me-1"></i>'.$phone.'</div>';
+            $infoHtml .= '<div class="small text-muted" style="font-size: 0.78rem;"><i class="bi bi-telephone me-1"></i>'.$phone.'</div>';
         }
+        $infoHtml .= '</div>';
 
-        return $html;
+        return '<div class="d-flex align-items-center gap-2">'.$avatarHtml.$infoHtml.'</div>';
     }
 
     protected function formatCategoryPriorityColumn(Complaint $c): string

@@ -39,6 +39,8 @@ return [
     'login' => 'প্রবেশ করুন',
     'logout' => 'প্রস্থান করুন',
     'my_profile' => 'আমার প্রোফাইল',
+    'change_password' => 'পাসওয়ার্ড পরিবর্তন',
+    'account_settings' => 'অ্যাকাউন্ট সেটিংস',
 
     // Submenus & Groups
     'directory' => 'ডিরেক্টরি ও সদস্যবৃন্দ',
@@ -95,4 +97,13 @@ return [
     'portal_receivers' => 'গ্রহীতা হিসাব নম্বর',
     'portal_payments' => 'পেমেন্ট যাচাইকরণ',
     'portal_complaints' => 'অভিযোগ ব্যবস্থাপনা',
+
+    'sevak_volunteer_management' => 'সেবক ও স্বেচ্ছাসেবক',
+    'volunteer_dashboard' => 'ড্যাশবোর্ড',
+    'volunteer_directory' => 'সেবক তালিকা',
+    'service_categories_nav' => 'সেবা বিভাগ',
+    'duty_assignments_nav' => 'দায়িত্ব বণ্টন',
+    'duty_schedule_nav' => 'সময়সূচি ও শিফট',
+    'duty_attendance_nav' => 'দায়িত্বের উপস্থিতি',
+    'volunteer_reports_nav' => 'সেবা প্রতিবেদন',
 ];

@@ -39,6 +39,8 @@ return [
     'login' => 'Sign In',
     'logout' => 'Sign Out',
     'my_profile' => 'My Profile',
+    'change_password' => 'Change Password',
+    'account_settings' => 'Account Settings',
 
     // Submenus & Groups
     'directory' => 'Devotee Directory & Members',
@@ -95,4 +97,13 @@ return [
     'portal_receivers' => 'Receiver Accounts',
     'portal_payments' => 'Payment Verification',
     'portal_complaints' => 'Complaints',
+
+    'sevak_volunteer_management' => 'Sevak & Volunteers',
+    'volunteer_dashboard' => 'Dashboard',
+    'volunteer_directory' => 'Directory',
+    'service_categories_nav' => 'Service Categories',
+    'duty_assignments_nav' => 'Duty Assignments',
+    'duty_schedule_nav' => 'Schedule & Shifts',
+    'duty_attendance_nav' => 'Duty Attendance',
+    'volunteer_reports_nav' => 'Volunteer Reports',
 ];
