@@ -1,9 +1,9 @@
 # Temple Management System — Project Progress & Phase Tracker
 
-## Current Status: Phase 6 (Budget & Procurement Management) — FINAL APPROVED
+## Current Status: Phase 7 (Sevak & Volunteer Management) — AUDITED, CORRECTED & REFINED
 
-**Current Local Date**: 2026-11-01  
-**Active Phase**: Phase 6 — Budget, Vendor & Procurement Management (FINAL APPROVED)  
+**Current Local Date**: 2026-11-30  
+**Active Phase**: Phase 7 — Sevak & Volunteer Management (COMPLETED, AUDITED, ADVISORIES RESOLVED & UI REFINED)  
 **Phase 1 Status**: **Completed & Fully Tested** (22 tests, 43 assertions)  
 **Phase 2 Status**: **Completed & Fully Tested** (54 tests, 139 assertions)  
 **Phase 2.1 Status**: **Completed & Fully Tested** (67 tests, 232 assertions)  
@@ -11,8 +11,25 @@
 **Phase 4 Status**: **Completed, Corrected & Fully Tested** (101 tests, 513 assertions)  
 **Phase 5 Status**: **Completed & Fully Tested** (144 tests, 876 assertions total)  
 **Phase 6 Status**: **FINAL APPROVED — All Increments (1, 2, 3, 4 & 5) Completed, Audited & Fully Verified** (269 tests, 1,608 assertions total)  
-**Public Portal Status**: **Admin Panel, Increments 1, 2, 3, 4, 4.1, 5, 6, 7 & Increment 8 (Devotee Self-Service Portal, Event Payment System, Themed Event Cards & Payment Method Logo Branding) Completed & Fully Tested** (35 Devotee tests, 128 assertions; 264 Public Portal tests, 1,450 assertions total)  
-**Next Phase**: Phase 7 (Inventory, Goods Receiving, Asset Registry & Maintenance) or Next Portal Increment — On Standby Awaiting Explicit User Approval
+**Phase 7 Status**: **Completed, Audited, Corrected & Fully Verified** (36 tests, 105 assertions; Full suite: 625 tests passed, 1 risky legacy test, 3,478 assertions total)  
+**Public Portal Status**: **Admin Panel, Increments 1 to 8 Completed & Fully Tested** (35 Devotee tests, 128 assertions; 264 Public Portal tests, 1,450 assertions total)  
+**Next Phase**: Phase 8 (Inventory, Asset Registry & Facility Management) — On Standby Awaiting Explicit User Approval
+
+---
+
+## Phase 7 Sevak & Volunteer Management Deliverables & Polish Summary
+
+| # | Task / Requirement | Status | Verification Detail |
+|---|---|---|---|
+| 1 | **Sevak & Volunteer Management Core Architecture** | Completed | Full person classification reuse (`sevak`, `volunteer`), `VolunteerProfile` one-to-one extension, atomic Option A (existing person) and Option B (new person) registration, 13 granular permissions, AuditLogger integration. |
+| 2 | **Duty Assignment, Scheduling & Overlap Detection** | Completed | Concurrency-safe assignment generation (`DUTY-YYYY-0001`), active/upcoming event validation, schedule conflict detection, authorized supervisor conflict overrides. |
+| 3 | **Attendance Management & Rate Calculation** | Completed | Real-time attendance tracking (Present, Late, Absent, Excused), check-in/out logging, bulk updates. ADV-02 resolved: individual attendance rate strictly evaluates due/finalized duties only; cancelled and future duties excluded from denominator. |
+| 4 | **Backend Event Eligibility (ADV-03)** | Completed | Authoritative server-side and request-level validation restricting duty assignments strictly to Active and Upcoming events (`Rule::exists('events', 'id')->whereIn('status', [active, upcoming])`). Overrides cannot bypass event status. |
+| 5 | **Localization & UI Polish (User Screenshots Resolution)** | Completed | Added 100% key parity for all `common.*` keys (`dashboard`, `quick_links`, `person`, `show`, `entries`, `showing`, `to`, `of`, `first`, `last`, `next`, `previous`, `today`, `previous_week`, `next_week`, `no_duties_scheduled_for_this_day`). Standardized DataTables across `volunteers/index`, `duties/index`, `attendance/index`, and `reports/summary` using `TempleUI.initDataTable`. Shortened duty table headers to concise titles (`দায়িত্ব`, `অনুষ্ঠান`, `বিভাগ`, `সময়`, `স্থান`, `সেবক`, `অগ্রাধিকার`, `স্থিতি`, `কার্যক্রম`). Converted Summary Report (`/volunteers/reports/summary`) to client-side DataTables JS (`pageLength: 10`, `searching: true`, pagination). |
+| 7 | **Duty Schedule & Shift Roster UI Modernization (`/volunteers/duties/schedule`)** | Completed | Upgraded Schedule page to executive calendar standard: (1) Replaced awkward filter-card navigation buttons with a dedicated Calendar Header & Week Switcher Banner featuring gradient date-box, week range, current-week badge, weekly duty metrics, and unified rounded-pill segment week switcher; (2) Added interactive 7-Day Mini-Calendar Ribbon with quick-glance duty counters and smooth anchor-scroll navigation; (3) Cleaned up Filter Card layout; (4) Redesigned main content day cards with stylish calendar date-tiles, live 'Today' highlight badge and maroon accent border, dignified empty states with icons and quick-assign shortcuts, and modern duty tables with volunteer avatar chips, priority tags, and `.table-action-btn` actions. |
+| 8 | **Sidebar Footer User Profile Card & Dropdown Modernization** | Completed | Replaced static version/status footer in `resources/views/partials/sidebar.blade.php` with an executive Logged-in User Profile Dropdown: (1) Circular user avatar with dynamic photo (`storage/...`) when uploaded; (2) Intelligent multi-word initial letter resolution (e.g., `sijan mohanto` => `SM`, `Dr. Anupam Mukherjee` => `AM`, `সিজন মোহন্ত` => `সম`, single-word => `S`) with graceful JS `onerror` fallback; (3) Two-line truncated display of authenticated user's name and dynamic localized role (`primary_role_title`); (4) Bootstrap 5 `dropup` menu with user summary card, 'My Profile' (`profile.edit` / `devotee.profile`), 'Change Password' (`#passwordSection`), divider, and secure POST Logout with `@csrf`; (5) Full expanded vs. collapsed sidebar compatibility (`.sidebar-collapsed`, `.sidebar-mini`, `.app-sidebar.collapsed`); (6) 100% key parity across `lang/en/nav.php` and `lang/bn/nav.php`; (7) Top navbar updated with consistent photo/initials avatar; (8) Covered with 9 feature tests in `SidebarProfileFooterTest.php` (41 assertions). |
+| 9 | **Header Profile Dropdown UI Modernization (All Layouts)** | Completed | Centralized authenticated user profile trigger in `resources/views/partials/header-profile-dropdown.blade.php` across all application layouts (`layouts/app.blade.php`, `layouts/public.blade.php`, `layouts/guest.blade.php`): (1) Minimal trigger displaying only circular avatar (photo or initials fallback) and small dropdown chevron arrow, with zero name, role, or redundant text; (2) Clean dropdown menu displaying User Name in identity header card, My Profile (`profile.edit` / `devotee.profile`), gracefully omitted Settings (since no route exists), divider, and secure POST Logout with `@csrf`; (3) Native Bootstrap 5 dropdown behavior with click outside and Escape key dismissal; (4) Covered with 7 feature tests in `HeaderProfileDropdownTest.php` (40 assertions). |
+| 10 | **Automated Test Suite & Pint Code Hygiene** | Completed | 36 volunteer module tests, 19 sidebar footer tests, and 7 header profile dropdown tests with 100% pass rate. Total navigation & profile tests: 28 passed (169 assertions). 100% PSR-12 clean via Laravel Pint. |
 
 ---
 

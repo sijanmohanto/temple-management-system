@@ -759,13 +759,65 @@
         @endif
 
 
-        <!-- Module 7: Operations & Seva (P2) -->
-        <div class="sidebar-heading">{{ __('nav.operations') }}</div>
-        <a href="#opsModule" class="sidebar-link disabled-future" title="{{ __('common.under_construction') }}">
-            <i class="bi bi-person-arms-up"></i>
-            <span>{{ __('nav.volunteers') }}</span>
-            <span class="badge bg-secondary ms-auto" style="font-size: 0.65rem;">P2</span>
-        </a>
+        <!-- Module 7: Operations & Seva — Sevak & Volunteer Management -->
+        @if(Auth::user()->hasRole('super_admin') || Auth::user()->hasAnyPermission(['view_sevaks_volunteers', 'view_duty_assignments', 'manage_duty_attendance', 'manage_service_categories', 'view_sevak_volunteer_reports']))
+            <div class="sidebar-heading">{{ __('nav.operations') }}</div>
+            @php
+                $isVolunteersActive = request()->routeIs('volunteers.*');
+            @endphp
+            <a class="sidebar-link sidebar-parent {{ $isVolunteersActive ? 'active-parent' : '' }}"
+               data-bs-toggle="collapse"
+               href="#menuVolunteers"
+               role="button"
+               aria-expanded="{{ $isVolunteersActive ? 'true' : 'false' }}"
+               aria-controls="menuVolunteers">
+                <i class="bi bi-person-arms-up"></i>
+                <span>{{ __('nav.sevak_volunteer_management') }}</span>
+                <i class="bi bi-chevron-down ms-auto sidebar-chevron"></i>
+            </a>
+            <div class="collapse {{ $isVolunteersActive ? 'show' : '' }}" id="menuVolunteers">
+                <div class="sidebar-submenu">
+                    @if(Auth::user()->hasRole('super_admin') || Auth::user()->hasPermission('view_sevaks_volunteers'))
+                        <a href="{{ route('volunteers.dashboard') }}" class="sidebar-sublink {{ request()->routeIs('volunteers.dashboard') ? 'active' : '' }}">
+                            <i class="bi bi-speedometer2"></i>
+                            <span>{{ __('nav.volunteer_dashboard') }}</span>
+                        </a>
+                        <a href="{{ route('volunteers.index') }}" class="sidebar-sublink {{ request()->routeIs('volunteers.index') || request()->routeIs('volunteers.show') || request()->routeIs('volunteers.create') || request()->routeIs('volunteers.edit') ? 'active' : '' }}">
+                            <i class="bi bi-people"></i>
+                            <span>{{ __('nav.volunteer_directory') }}</span>
+                        </a>
+                    @endif
+                    @if(Auth::user()->hasRole('super_admin') || Auth::user()->hasPermission('manage_service_categories'))
+                        <a href="{{ route('volunteers.categories.index') }}" class="sidebar-sublink {{ request()->routeIs('volunteers.categories.*') ? 'active' : '' }}">
+                            <i class="bi bi-tags"></i>
+                            <span>{{ __('nav.service_categories_nav') }}</span>
+                        </a>
+                    @endif
+                    @if(Auth::user()->hasRole('super_admin') || Auth::user()->hasPermission('view_duty_assignments'))
+                        <a href="{{ route('volunteers.duties.index') }}" class="sidebar-sublink {{ request()->routeIs('volunteers.duties.index') || request()->routeIs('volunteers.duties.show') || request()->routeIs('volunteers.duties.create') || request()->routeIs('volunteers.duties.edit') ? 'active' : '' }}">
+                            <i class="bi bi-calendar2-check"></i>
+                            <span>{{ __('nav.duty_assignments_nav') }}</span>
+                        </a>
+                        <a href="{{ route('volunteers.duties.schedule') }}" class="sidebar-sublink {{ request()->routeIs('volunteers.duties.schedule') ? 'active' : '' }}">
+                            <i class="bi bi-calendar3"></i>
+                            <span>{{ __('nav.duty_schedule_nav') }}</span>
+                        </a>
+                    @endif
+                    @if(Auth::user()->hasRole('super_admin') || Auth::user()->hasPermission('manage_duty_attendance'))
+                        <a href="{{ route('volunteers.attendance.index') }}" class="sidebar-sublink {{ request()->routeIs('volunteers.attendance.*') ? 'active' : '' }}">
+                            <i class="bi bi-card-checklist"></i>
+                            <span>{{ __('nav.duty_attendance_nav') }}</span>
+                        </a>
+                    @endif
+                    @if(Auth::user()->hasRole('super_admin') || Auth::user()->hasPermission('view_sevak_volunteer_reports'))
+                        <a href="{{ route('volunteers.reports.summary') }}" class="sidebar-sublink {{ request()->routeIs('volunteers.reports.*') ? 'active' : '' }}">
+                            <i class="bi bi-file-earmark-bar-graph"></i>
+                            <span>{{ __('nav.volunteer_reports_nav') }}</span>
+                        </a>
+                    @endif
+                </div>
+            </div>
+        @endif
 
         <!-- System Administration (Super Admin only) -->
         @if(Auth::user()->hasRole('super_admin'))
@@ -784,14 +836,112 @@
         </a>
     </div>
 
-    <div class="p-3 border-top border-secondary text-muted small">
-        <div class="d-flex align-items-center justify-content-between">
-            <span>{{ __('common.status') }}:</span>
-            <span class="badge bg-success">{{ __('common.status_active') }}</span>
+    <!-- Logged-in User Profile Card & Dropdown Footer -->
+    @auth
+        @php
+            $authUser = Auth::user();
+            $personProfile = $authUser->person;
+            $userPhoto = $authUser->photo_url ?? $personProfile?->photo_url;
+            $userInitials = $authUser->initials;
+            $profileRoute = ($authUser->hasRole('devotee') && !$authUser->hasAnyRole(['super_admin', 'temple_admin', 'treasurer'])) 
+                ? route('devotee.profile') 
+                : route('profile.edit');
+            $passwordRoute = ($authUser->hasRole('devotee') && !$authUser->hasAnyRole(['super_admin', 'temple_admin', 'treasurer'])) 
+                ? (route('devotee.profile') . '#password') 
+                : (route('profile.edit') . '#passwordSection');
+        @endphp
+
+        <div class="sidebar-footer">
+            <div class="dropup w-100 position-relative">
+                <button class="sidebar-profile-card w-100 d-flex align-items-center bg-transparent border-0 text-start"
+                        type="button"
+                        id="sidebarProfileDropdownBtn"
+                        data-bs-toggle="dropdown"
+                        data-bs-auto-close="true"
+                        aria-expanded="false"
+                        title="{{ $authUser->name }}">
+                    
+                    <!-- Avatar -->
+                    <div class="sidebar-profile-avatar flex-shrink-0">
+                        @if(!empty($userPhoto))
+                            <img src="{{ $userPhoto }}" 
+                                 alt="{{ $authUser->name }}" 
+                                 class="sidebar-avatar-img w-100 h-100 object-fit-cover rounded-circle"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none');">
+                            <span class="sidebar-profile-initials d-none w-100 h-100 d-flex align-items-center justify-content-center text-white fw-bold">
+                                {{ $userInitials }}
+                            </span>
+                        @else
+                            <span class="sidebar-profile-initials w-100 h-100 d-flex align-items-center justify-content-center text-white fw-bold">
+                                {{ $userInitials }}
+                            </span>
+                        @endif
+                    </div>
+
+                    <!-- User Name & Role (Two Lines) -->
+                    <div class="sidebar-profile-info">
+                        <div class="sidebar-profile-name" title="{{ $authUser->name }}">
+                            {{ $authUser->name }}
+                        </div>
+                        <div class="sidebar-profile-role" title="{{ $authUser->primary_role_title }}">
+                            {{ $authUser->primary_role_title }}
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Toggle Indicator -->
+                    <i class="bi bi-chevron-up sidebar-profile-toggle ms-auto"></i>
+                </button>
+
+                <!-- Dropup Menu -->
+                <ul class="dropdown-menu sidebar-profile-dropdown dropdown-menu-dark" 
+                    aria-labelledby="sidebarProfileDropdownBtn">
+                    
+                    <!-- Menu Header (User Summary) -->
+                    <li class="px-3 py-2 border-bottom border-secondary border-opacity-25 mb-1">
+                        <div class="fw-bold text-white text-truncate" style="font-size: 0.875rem;">
+                            {{ $authUser->name }}
+                        </div>
+                        <div class="text-muted small text-truncate" style="font-size: 0.75rem;">
+                            {{ $authUser->email }}
+                        </div>
+                        <div class="mt-1">
+                            <span class="badge rounded-pill" style="background-color: rgba(207, 164, 59, 0.2); color: #fef08a; font-size: 0.68rem; border: 1px solid rgba(207, 164, 59, 0.3);">
+                                {{ $authUser->primary_role_title }}
+                            </span>
+                        </div>
+                    </li>
+
+                    <!-- 1. My Profile -->
+                    <li>
+                        <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="{{ $profileRoute }}">
+                            <i class="bi bi-person-gear text-primary"></i>
+                            <span>{{ __('nav.my_profile') }}</span>
+                        </a>
+                    </li>
+
+                    <!-- 2. Change Password -->
+                    <li>
+                        <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="{{ $passwordRoute }}">
+                            <i class="bi bi-shield-lock text-warning"></i>
+                            <span>{{ __('nav.change_password') }}</span>
+                        </a>
+                    </li>
+
+                    <li><hr class="dropdown-divider border-secondary border-opacity-25 my-1"></li>
+
+                    <!-- 3. Logout (POST with CSRF) -->
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}" id="sidebarFooterLogoutForm" class="m-0 p-0">
+                            @csrf
+                            <button type="submit" class="dropdown-item py-2 text-danger d-flex align-items-center gap-2 w-100 border-0 bg-transparent text-start">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>{{ __('nav.logout') }}</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
         </div>
-        <div class="mt-1" style="font-size: 0.75rem;">
-            v1.6 (Phase 6 Budget & Procurement)
-        </div>
-    </div>
+    @endauth
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>

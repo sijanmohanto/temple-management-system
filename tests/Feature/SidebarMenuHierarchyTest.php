@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Event;
 use App\Models\EventCategory;
+use App\Models\Permission;
 use App\Models\Person;
 use App\Models\ReceiverAccount;
 use App\Models\Role;
@@ -290,7 +291,7 @@ class SidebarMenuHierarchyTest extends TestCase
             'name_en' => 'Budget Viewer Only',
             'name_bn' => 'বাজেট দর্শক',
         ]);
-        $viewBudgetsPerm = \App\Models\Permission::where('slug', 'view_budgets')->first();
+        $viewBudgetsPerm = Permission::where('slug', 'view_budgets')->first();
         $viewerRole->permissions()->attach($viewBudgetsPerm);
 
         $viewerUser = User::factory()->create(['status' => 'active']);

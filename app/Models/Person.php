@@ -84,6 +84,58 @@ class Person extends Model
         return asset('assets/images/avatars/avatar-default.svg');
     }
 
+    /**
+     * Get person initials from name for avatar display (e.g. "sijan mohanto" => "SM").
+     */
+    public function getInitialsAttribute(): string
+    {
+        $name = app()->getLocale() === 'bn' && ! empty($this->name_bn)
+            ? $this->name_bn
+            : ($this->name_en ?? '');
+
+        $name = trim($name);
+        if (empty($name)) {
+            return 'P';
+        }
+
+        $cleanName = preg_replace('/\s*\([^)]*\)/u', '', $name);
+        $cleanName = trim($cleanName ?: $name);
+
+        $rawWords = preg_split('/[\s\-_]+/u', $cleanName, -1, PREG_SPLIT_NO_EMPTY);
+        $words = [];
+        foreach ($rawWords as $w) {
+            $cleaned = trim($w, " \t\n\r\0\x0B.,:;!?\"'()[]{}");
+            if ($cleaned !== '') {
+                $words[] = $cleaned;
+            }
+        }
+
+        if (empty($words)) {
+            return mb_strtoupper(mb_substr($name, 0, 1, 'UTF-8'), 'UTF-8');
+        }
+
+        $titles = [
+            'dr', 'mr', 'mrs', 'ms', 'md', 'prof', 'shri', 'sri', 'smt', 'er', 'adv',
+            'ডা', 'ডঃ', 'মোঃ', 'শ্রী', 'শ্রীমতি', 'প্রফেসর',
+        ];
+        if (count($words) >= 2 && in_array(mb_strtolower($words[0], 'UTF-8'), $titles, true)) {
+            array_shift($words);
+        }
+
+        if (empty($words)) {
+            return mb_strtoupper(mb_substr($name, 0, 1, 'UTF-8'), 'UTF-8');
+        }
+
+        if (count($words) === 1) {
+            return mb_strtoupper(mb_substr($words[0], 0, 1, 'UTF-8'), 'UTF-8');
+        }
+
+        $first = mb_substr($words[0], 0, 1, 'UTF-8');
+        $last = mb_substr($words[count($words) - 1], 0, 1, 'UTF-8');
+
+        return mb_strtoupper($first.$last, 'UTF-8');
+    }
+
     protected function casts(): array
     {
         return [
@@ -176,6 +228,64 @@ class Person extends Model
     public function activeCommitteeMemberships(): HasMany
     {
         return $this->hasMany(CommitteeMembership::class)->where('status', 'active')->orderByDesc('start_date');
+    }
+
+    /**
+     * Volunteer & Sevak service profile.
+     */
+    public function volunteerProfile(): HasOne
+    {
+        return $this->hasOne(VolunteerProfile::class, 'person_id');
+    }
+
+    /**
+     * Duty assignments assigned to this person.
+     */
+    public function dutyMembers(): HasMany
+    {
+        return $this->hasMany(DutyAssignmentMember::class, 'person_id');
+    }
+
+    /**
+     * Duties assigned to this person.
+     */
+    public function dutyAssignments(): BelongsToMany
+    {
+        return $this->belongsToMany(DutyAssignment::class, 'duty_assignment_members', 'person_id', 'duty_assignment_id')
+            ->withPivot(['role', 'status'])
+            ->withTimestamps();
+    }
+
+    /**
+     * Duty attendances recorded for this person.
+     */
+    public function dutyAttendances(): HasMany
+    {
+        return $this->hasMany(DutyAttendance::class, 'person_id');
+    }
+
+    /**
+     * Check if person has Sevak classification.
+     */
+    public function isSevak(): bool
+    {
+        return $this->classifications()->where('slug', 'sevak')->exists();
+    }
+
+    /**
+     * Check if person has Volunteer classification.
+     */
+    public function isVolunteer(): bool
+    {
+        return $this->classifications()->where('slug', 'volunteer')->exists();
+    }
+
+    /**
+     * Check if person is active in volunteer profile.
+     */
+    public function isActiveVolunteer(): bool
+    {
+        return $this->volunteerProfile && $this->volunteerProfile->isActive();
     }
 
     /**

@@ -47,6 +47,12 @@ use App\Http\Controllers\PublicPortal\PublicEventController;
 use App\Http\Controllers\PublicPortal\PublicPaymentController;
 use App\Http\Controllers\PublicPortal\ReceiverAccountController;
 use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\Volunteers\DutyAssignmentController;
+use App\Http\Controllers\Volunteers\DutyAttendanceController;
+use App\Http\Controllers\Volunteers\ServiceCategoryController;
+use App\Http\Controllers\Volunteers\VolunteerDashboardController;
+use App\Http\Controllers\Volunteers\VolunteerProfileController;
+use App\Http\Controllers\Volunteers\VolunteerReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -491,6 +497,65 @@ Route::middleware('auth')->group(function () {
             Route::post('/{complaint}/add-note', [ComplaintController::class, 'addInternalNote'])->name('add-note');
             Route::post('/{complaint}/link-person', [ComplaintController::class, 'linkPerson'])->name('link-person');
         });
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Phase 7: Sevak & Volunteer Management Routes
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('volunteers')->name('volunteers.')->group(function () {
+        // Dashboard
+        Route::get('/dashboard', [VolunteerDashboardController::class, 'index'])->name('dashboard');
+
+        // Service Categories & Skills
+        Route::prefix('categories')->name('categories.')->group(function () {
+            Route::get('/', [ServiceCategoryController::class, 'index'])->name('index');
+            Route::post('/', [ServiceCategoryController::class, 'store'])->name('store');
+            Route::put('/{category}', [ServiceCategoryController::class, 'update'])->name('update');
+            Route::post('/{category}/toggle-status', [ServiceCategoryController::class, 'toggleStatus'])->name('toggle-status');
+        });
+
+        // Duty Assignments & Scheduling
+        Route::prefix('duties')->name('duties.')->group(function () {
+            Route::get('/', [DutyAssignmentController::class, 'index'])->name('index');
+            Route::get('/schedule', [DutyAssignmentController::class, 'schedule'])->name('schedule');
+            Route::get('/create', [DutyAssignmentController::class, 'create'])->name('create');
+            Route::post('/', [DutyAssignmentController::class, 'store'])->name('store');
+            Route::post('/check-conflict', [DutyAssignmentController::class, 'checkConflict'])->name('check-conflict');
+            Route::get('/{duty}', [DutyAssignmentController::class, 'show'])->name('show');
+            Route::get('/{duty}/edit', [DutyAssignmentController::class, 'edit'])->name('edit');
+            Route::put('/{duty}', [DutyAssignmentController::class, 'update'])->name('update');
+            Route::post('/{duty}/cancel', [DutyAssignmentController::class, 'cancel'])->name('cancel');
+            Route::post('/{duty}/complete', [DutyAssignmentController::class, 'complete'])->name('complete');
+        });
+
+        // Duty Attendance
+        Route::prefix('attendance')->name('attendance.')->group(function () {
+            Route::get('/', [DutyAttendanceController::class, 'index'])->name('index');
+            Route::get('/{duty}/sheet', [DutyAttendanceController::class, 'sheet'])->name('sheet');
+            Route::post('/{duty}', [DutyAttendanceController::class, 'store'])->name('store');
+            Route::post('/{duty}/quick', [DutyAttendanceController::class, 'quickRecord'])->name('quick');
+        });
+
+        // Reports & Statistics
+        Route::prefix('reports')->name('reports.')->group(function () {
+            Route::get('/summary', [VolunteerReportController::class, 'summary'])->name('summary');
+            Route::get('/events', [VolunteerReportController::class, 'eventDuties'])->name('events');
+            Route::get('/attendance', [VolunteerReportController::class, 'attendance'])->name('attendance');
+            Route::get('/history', [VolunteerReportController::class, 'personHistory'])->name('history');
+            Route::get('/export', [VolunteerReportController::class, 'export'])->name('export');
+        });
+
+        // Sevak & Volunteer Directory
+        Route::get('/active-search', [VolunteerProfileController::class, 'searchActive'])->name('active.search');
+        Route::get('/', [VolunteerProfileController::class, 'index'])->name('index');
+        Route::get('/create', [VolunteerProfileController::class, 'create'])->name('create');
+        Route::post('/', [VolunteerProfileController::class, 'store'])->name('store');
+        Route::get('/{volunteer}', [VolunteerProfileController::class, 'show'])->name('show');
+        Route::get('/{volunteer}/edit', [VolunteerProfileController::class, 'edit'])->name('edit');
+        Route::put('/{volunteer}', [VolunteerProfileController::class, 'update'])->name('update');
+        Route::post('/{volunteer}/status', [VolunteerProfileController::class, 'updateStatus'])->name('status.update');
     });
 
     /*

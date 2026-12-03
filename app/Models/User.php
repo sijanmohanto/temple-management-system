@@ -178,6 +178,67 @@ class User extends Authenticatable
     }
 
     /**
+     * Get user photo URL from linked Person profile or directly.
+     */
+    public function getPhotoUrlAttribute(): ?string
+    {
+        return $this->person?->photo_url;
+    }
+
+    /**
+     * Get user initials from name for avatar display (e.g. "sijan mohanto" => "SM").
+     */
+    public function getInitialsAttribute(): string
+    {
+        $name = trim($this->name ?? '');
+        if (empty($name)) {
+            return 'U';
+        }
+
+        // 1. Remove parenthetical suffixes e.g. " (Super Admin)", " (Committee Member)"
+        $cleanName = preg_replace('/\s*\([^)]*\)/u', '', $name);
+        $cleanName = trim($cleanName ?: $name);
+
+        // 2. Split into words by whitespace or common delimiters
+        $rawWords = preg_split('/[\s\-_]+/u', $cleanName, -1, PREG_SPLIT_NO_EMPTY);
+
+        $words = [];
+        foreach ($rawWords as $w) {
+            $cleaned = trim($w, " \t\n\r\0\x0B.,:;!?\"'()[]{}");
+            if ($cleaned !== '') {
+                $words[] = $cleaned;
+            }
+        }
+
+        if (empty($words)) {
+            return mb_strtoupper(mb_substr($name, 0, 1, 'UTF-8'), 'UTF-8');
+        }
+
+        // 3. Remove common titles/honorifics if followed by actual name words
+        $titles = [
+            'dr', 'mr', 'mrs', 'ms', 'md', 'prof', 'shri', 'sri', 'smt', 'er', 'adv',
+            'ডা', 'ডঃ', 'মোঃ', 'শ্রী', 'শ্রীমতি', 'প্রফেসর',
+        ];
+        if (count($words) >= 2 && in_array(mb_strtolower($words[0], 'UTF-8'), $titles, true)) {
+            array_shift($words);
+        }
+
+        if (empty($words)) {
+            return mb_strtoupper(mb_substr($name, 0, 1, 'UTF-8'), 'UTF-8');
+        }
+
+        if (count($words) === 1) {
+            return mb_strtoupper(mb_substr($words[0], 0, 1, 'UTF-8'), 'UTF-8');
+        }
+
+        // First letter of first word + first letter of last word
+        $first = mb_substr($words[0], 0, 1, 'UTF-8');
+        $last = mb_substr($words[count($words) - 1], 0, 1, 'UTF-8');
+
+        return mb_strtoupper($first.$last, 'UTF-8');
+    }
+
+    /**
      * Generate normalized phone number variants (raw, 11-digit BD, +880, 880).
      *
      * @return array<int, string>

@@ -111,6 +111,33 @@ return [
     'unauthorized' => 'This action is unauthorized.',
     'unauthorized_access' => 'You do not have permission to access this section.',
 
+    // Navigation & Common UI
+    'dashboard' => 'Dashboard',
+    'quick_links' => 'Quick Links',
+    'person' => 'Person',
+    'overview' => 'Overview',
+    'pending' => 'Pending',
+    'total_records' => 'Total Records',
+    'validation_error' => 'Validation Error',
+    'personal_information' => 'Personal Information',
+    'description_en' => 'Description (English)',
+    'description_bn' => 'Description (Bengali)',
+
+    // DataTables & Pagination Controls
+    'show' => 'Show',
+    'entries' => 'entries',
+    'showing' => 'Showing',
+    'to' => 'to',
+    'of' => 'of',
+    'first' => 'First',
+    'last' => 'Last',
+    'next' => 'Next',
+    'previous' => 'Previous',
+    'today' => 'Today',
+    'previous_week' => 'Previous Week',
+    'next_week' => 'Next Week',
+    'no_duties_scheduled_for_this_day' => 'No duties scheduled for this day.',
+
     // Footer
     'copyright' => 'All rights reserved.',
     'footer_note' => 'Dedicated to transparent temple administration and community service.',

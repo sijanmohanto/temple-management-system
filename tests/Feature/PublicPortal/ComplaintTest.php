@@ -100,6 +100,8 @@ class ComplaintTest extends TestCase
         $response = $this->actingAs($this->adminUser)->get(route('portal.complaints.index'));
         $response->assertStatus(200);
         $response->assertSee(__('portal.complaints'));
+        $response->assertDontSee('<th>'.__('portal.complaints_module.tracking_number').'</th>', false);
+        $response->assertSee('<th>'.__('portal.complaints_module.complainant').'</th>', false);
     }
 
     public function test_datatable_server_side_response_strictly_has_no_row_number_column(): void
@@ -131,6 +133,8 @@ class ComplaintTest extends TestCase
         $this->assertArrayNotHasKey('sl', $firstRow);
         $this->assertArrayNotHasKey('id', $firstRow);
         $this->assertStringContainsString('Bimal Sen', $firstRow['complainant']);
+        $this->assertStringContainsString('<img src=', $firstRow['complainant']);
+        $this->assertStringNotContainsString('DEV-', $firstRow['complainant']);
     }
 
     public function test_filter_complaints_by_status_category_priority(): void
