@@ -19,6 +19,10 @@ class SetLocale
 
         $locale = session('locale');
 
+        if (! $locale && Auth::guard('system_admin')->check() && Auth::guard('system_admin')->user()->preferred_locale) {
+            $locale = Auth::guard('system_admin')->user()->preferred_locale;
+        }
+
         if (! $locale && Auth::check() && Auth::user()->preferred_locale) {
             $locale = Auth::user()->preferred_locale;
         }

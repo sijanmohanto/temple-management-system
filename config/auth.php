@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\SystemAdmin;
 use App\Models\User;
 
 return [
@@ -42,6 +43,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'system_admin' => [
+            'driver' => 'session',
+            'provider' => 'system_admins',
+        ],
     ],
 
     /*
@@ -65,6 +70,10 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+        'system_admins' => [
+            'driver' => 'eloquent',
+            'model' => SystemAdmin::class,
         ],
 
         // 'users' => [
@@ -97,6 +106,12 @@ return [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
+            'throttle' => 60,
+        ],
+        'system_admins' => [
+            'provider' => 'system_admins',
+            'table' => 'system_admin_password_reset_tokens',
+            'expire' => 30,
             'throttle' => 60,
         ],
     ],

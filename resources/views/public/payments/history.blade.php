@@ -1,6 +1,6 @@
 @extends(auth()->check() ? 'layouts.app' : 'layouts.public')
 
-@section('title', __('portal.public.my_contributions') . ' — ' . __('common.app_name'))
+@section('title', __('portal.public.my_contributions') . ' — ' . $appBranding->software_name)
 
 @section('content')
 <div class="py-2">
@@ -17,26 +17,6 @@
             </li>
         </ol>
     </nav>
-
-    <!-- Header Banner -->
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="background: linear-gradient(135deg, #560e15 0%, #75141c 50%, #b45309 100%);">
-        <div class="card-body p-4 p-md-5 text-white">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-                <div>
-                    <span class="badge bg-warning text-dark px-3 py-1 font-monospace mb-2">{{ $donor->person_code }}</span>
-                    <h1 class="h2 fw-bold mb-1">{{ __('portal.public.my_contributions') }}</h1>
-                    <p class="text-white-50 mb-0 fs-6">
-                        {{ app()->getLocale() === 'bn' && !empty($donor->name_bn) ? $donor->name_bn : $donor->name_en }} — {{ __('portal.public.my_contributions_subtitle') }}
-                    </p>
-                </div>
-                <div>
-                    <a href="{{ route('public.events.index') }}" class="btn btn-outline-light btn-sm">
-                        <i class="bi bi-calendar-event me-1"></i> {{ __('portal.public.events') }}
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Filter Card -->
     <div class="card border-0 shadow-sm rounded-4 mb-4">

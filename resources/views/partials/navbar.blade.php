@@ -5,8 +5,8 @@
         </button>
 
         <div class="d-none d-md-flex align-items-center text-muted small">
-            <i class="bi bi-geo-alt-fill text-danger me-1"></i>
-            <span>{{ __('common.app_subtitle') }}</span>
+            <i class="bi bi-geo-alt-fill me-1" style="color: var(--brand-primary);"></i>
+            <span>{{ $appBranding->software_subtitle }}</span>
         </div>
     </div>
 

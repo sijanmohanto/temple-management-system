@@ -23,7 +23,18 @@ class LanguageController extends Controller
         session(['locale' => $locale]);
         app()->setLocale($locale);
 
-        if (Auth::check()) {
+        if (Auth::guard('system_admin')->check()) {
+            $sysAdmin = Auth::guard('system_admin')->user();
+            $sysAdmin->preferred_locale = $locale;
+            $sysAdmin->save();
+
+            AuditLogger::log(
+                'system_admin.locale_change',
+                "System Admin changed locale to: {$locale}",
+                $sysAdmin,
+                ['locale' => $locale]
+            );
+        } elseif (Auth::check()) {
             $user = Auth::user();
             $user->preferred_locale = $locale;
             $user->save();

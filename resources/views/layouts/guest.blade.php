@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', __('common.app_name')) — {{ __('common.app_name') }}</title>
+    <title>@yield('title', $appBranding->software_name) — {{ $appBranding->software_name }}</title>
+
+    @if(!empty($appBranding->favicon_url))
+        <link rel="icon" href="{{ $appBranding->favicon_url }}">
+    @endif
 
     <!-- Bootstrap 5 CSS -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap/bootstrap.min.css') }}">
@@ -15,6 +19,7 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/toastr/toastr.min.css') }}">
     <!-- Custom Temple Theme -->
     <link rel="stylesheet" href="{{ asset('assets/css/temple-theme.css') }}">
+    @include('partials.branding-styles')
 
     @stack('styles')
 </head>
@@ -23,8 +28,12 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-2">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="{{ route('home') }}">
-                <span class="temple-emblem">ॐ</span>
-                <span>{{ __('common.app_name') }}</span>
+                @if(!empty($appBranding->logo_url))
+                    <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover" style="width: 34px; height: 34px;">
+                @else
+                    <span class="temple-emblem">ॐ</span>
+                @endif
+                <span>{{ $appBranding->software_name }}</span>
             </a>
 
             <div class="d-flex align-items-center gap-3">

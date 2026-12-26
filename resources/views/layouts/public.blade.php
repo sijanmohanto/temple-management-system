@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', __('common.app_name')) — {{ __('common.app_name') }}</title>
+    <title>@yield('title', $appBranding->software_name) — {{ $appBranding->software_name }}</title>
+
+    @if(!empty($appBranding->favicon_url))
+        <link rel="icon" href="{{ $appBranding->favicon_url }}">
+    @endif
 
     <!-- Bootstrap 5 CSS -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap/bootstrap.min.css') }}">
@@ -21,11 +25,12 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/datatables/responsive.bootstrap5.min.css') }}">
     <!-- Custom Temple Theme -->
     <link rel="stylesheet" href="{{ asset('assets/css/temple-theme.css') }}?v={{ file_exists(public_path('assets/css/temple-theme.css')) ? filemtime(public_path('assets/css/temple-theme.css')) : '1.0' }}">
+    @include('partials.branding-styles')
 
     <style>
         .public-navbar {
             background-color: #ffffff;
-            border-bottom: 2px solid rgba(180, 83, 9, 0.15);
+            border-bottom: 2px solid rgba(var(--brand-secondary-rgb), 0.25);
             transition: all 0.2s ease;
         }
         .public-nav-link {
@@ -37,18 +42,18 @@
             text-decoration: none;
         }
         .public-nav-link:hover {
-            color: var(--temple-maroon);
-            background-color: #fef3c7;
+            color: var(--brand-primary);
+            background-color: rgba(var(--brand-secondary-rgb), 0.14);
         }
         .public-nav-link.active {
-            color: var(--temple-maroon);
-            background-color: rgba(117, 20, 28, 0.08);
+            color: var(--brand-primary);
+            background-color: rgba(var(--brand-primary-rgb), 0.10);
             font-weight: 700;
         }
         .public-footer {
             background: #1e1b18;
             color: #e2e8f0;
-            border-top: 3px solid var(--temple-gold);
+            border-top: 3px solid var(--brand-secondary);
         }
         .public-footer a {
             color: #cbd5e1;
@@ -56,7 +61,7 @@
             transition: color 0.15s ease;
         }
         .public-footer a:hover {
-            color: #f59e0b;
+            color: var(--brand-secondary);
         }
         .public-event-card {
             border: 1px solid #e2e8f0;
@@ -82,7 +87,7 @@
         .public-event-banner-placeholder {
             width: 100%;
             height: 200px;
-            background: linear-gradient(135deg, rgba(117, 20, 28, 0.9), rgba(180, 83, 9, 0.85));
+            background: linear-gradient(135deg, rgba(var(--brand-primary-rgb), 0.92), rgba(var(--brand-secondary-rgb), 0.88));
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -92,7 +97,7 @@
             padding: 1.5rem;
         }
         .public-hero {
-            background: linear-gradient(135deg, #560e15 0%, #75141c 50%, #b45309 100%);
+            background: linear-gradient(135deg, var(--brand-primary-dark) 0%, var(--brand-primary) 52%, var(--brand-secondary) 100%);
             color: #ffffff;
             border-radius: 1rem;
             position: relative;
@@ -109,10 +114,14 @@
         <nav class="navbar navbar-expand-lg public-navbar shadow-sm py-2">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark text-decoration-none" href="{{ route('home') }}">
-                    <span class="temple-emblem shadow-sm" style="width: 38px; height: 38px; font-size: 1.25rem;">ॐ</span>
+                    @if(!empty($appBranding->logo_url))
+                        <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover shadow-sm" style="width: 38px; height: 38px;">
+                    @else
+                        <span class="temple-emblem shadow-sm" style="width: 38px; height: 38px; font-size: 1.25rem;">ॐ</span>
+                    @endif
                     <div class="d-flex flex-column">
-                        <span class="fs-5 lh-1 text-dark">{{ __('common.app_name') }}</span>
-                        <small class="text-muted fw-normal" style="font-size: 0.72rem;">{{ __('common.app_subtitle') }}</small>
+                        <span class="fs-5 lh-1 text-dark">{{ $appBranding->software_name }}</span>
+                        <small class="text-muted fw-normal" style="font-size: 0.72rem;">{{ $appBranding->software_subtitle }}</small>
                     </div>
                 </a>
 
@@ -140,21 +149,33 @@
                             </a>
                         </li>
                         @auth
-                            <li class="nav-item">
-                                <a class="public-nav-link {{ request()->routeIs('dashboard') || request()->routeIs('devotee.dashboard') ? 'active' : '' }}" href="{{ Auth::user()->hasRole('devotee') && !Auth::user()->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']) ? route('devotee.dashboard') : route('dashboard') }}">
-                                    <i class="bi bi-speedometer2 me-1"></i> {{ Auth::user()->hasRole('devotee') && !Auth::user()->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']) ? __('devotee.my_dashboard') : __('nav.dashboard') }}
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="public-nav-link {{ request()->routeIs('public.payments.*') ? 'active' : '' }}" href="{{ route('public.payments.history') }}">
-                                    <i class="bi bi-wallet2 me-1"></i> {{ __('portal.public.my_contributions') }}
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="public-nav-link {{ request()->routeIs('public.complaints.*') ? 'active' : '' }}" href="{{ route('public.complaints.index') }}">
-                                    <i class="bi bi-chat-left-dots me-1"></i> {{ __('portal.public.my_complaints') }}
-                                </a>
-                            </li>
+                            @php
+                                $pubUser = Auth::user();
+                                $pubIsPureDevotee = $pubUser->hasRole('devotee') && !$pubUser->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']);
+                                $pubDashboardFeature = $pubIsPureDevotee ? 'devotee_portal.dashboard' : 'admin_dashboard';
+                                $pubDashboardPerm = $pubIsPureDevotee ? 'view_devotee_dashboard' : 'view_admin_dashboard';
+                            @endphp
+                            @if(\App\Services\PortalFeatureService::allows($pubDashboardFeature, $pubUser) && ($pubUser->roles->isEmpty() || $pubUser->hasPermission($pubDashboardPerm)))
+                                <li class="nav-item">
+                                    <a class="public-nav-link {{ request()->routeIs('dashboard') || request()->routeIs('devotee.dashboard') ? 'active' : '' }}" href="{{ $pubIsPureDevotee ? route('devotee.dashboard') : route('dashboard') }}">
+                                        <i class="bi bi-speedometer2 me-1"></i> {{ $pubIsPureDevotee ? __('devotee.my_dashboard') : __('nav.dashboard') }}
+                                    </a>
+                                </li>
+                            @endif
+                            @if(\App\Services\PortalFeatureService::allows('devotee_portal.payments', $pubUser) && ($pubUser->roles->isEmpty() || $pubUser->hasAnyPermission(['view_devotee_payments', 'view_public_payments'])))
+                                <li class="nav-item">
+                                    <a class="public-nav-link {{ request()->routeIs('public.payments.*') ? 'active' : '' }}" href="{{ route('public.payments.history') }}">
+                                        <i class="bi bi-wallet2 me-1"></i> {{ __('portal.public.my_contributions') }}
+                                    </a>
+                                </li>
+                            @endif
+                            @if(\App\Services\PortalFeatureService::allows('devotee_portal.complaints', $pubUser) && ($pubUser->roles->isEmpty() || $pubUser->hasPermission('manage_devotee_complaints')))
+                                <li class="nav-item">
+                                    <a class="public-nav-link {{ request()->routeIs('public.complaints.*') ? 'active' : '' }}" href="{{ route('public.complaints.index') }}">
+                                        <i class="bi bi-chat-left-dots me-1"></i> {{ __('portal.public.my_complaints') }}
+                                    </a>
+                                </li>
+                            @endif
                         @endauth
 
                         <!-- Language Switcher -->
@@ -204,13 +225,17 @@
                 <!-- Column 1: Organization Identity -->
                 <div class="col-lg-5 col-md-6">
                     <div class="d-flex align-items-center gap-2 mb-3">
-                        <span class="temple-emblem" style="width: 36px; height: 36px; font-size: 1.2rem; background: var(--temple-gold); color: #ffffff;">ॐ</span>
-                        <h5 class="fw-bold mb-0 text-white">{{ __('common.app_name') }}</h5>
+                        @if(!empty($appBranding->logo_url))
+                            <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover bg-white p-1" style="width: 36px; height: 36px;">
+                        @else
+                            <span class="temple-emblem" style="width: 36px; height: 36px; font-size: 1.2rem; background: var(--brand-secondary); color: #ffffff;">ॐ</span>
+                        @endif
+                        <h5 class="fw-bold mb-0 text-white">{{ $appBranding->software_name }}</h5>
                     </div>
                     <p class="text-light text-opacity-75 small mb-3">
-                        {{ __('common.app_subtitle') }}. {{ __('portal.public.footer_intro') }}
+                        {{ $appBranding->software_subtitle }}. {{ __('portal.public.footer_intro') }}
                     </p>
-                    <div class="small text-warning">
+                    <div class="small" style="color: var(--brand-secondary);">
                         <i class="bi bi-flower1 me-1"></i> {{ __('common.temple_motto') }}
                     </div>
                 </div>
@@ -223,22 +248,22 @@
                     <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
                         <li>
                             <a href="{{ route('home') }}">
-                                <i class="bi bi-chevron-right text-warning small me-1"></i> {{ __('portal.public.home') }}
+                                <i class="bi bi-chevron-right small me-1" style="color: var(--brand-secondary);"></i> {{ __('portal.public.home') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('public.events.index') }}">
-                                <i class="bi bi-chevron-right text-warning small me-1"></i> {{ __('portal.public.events') }}
+                                <i class="bi bi-chevron-right small me-1" style="color: var(--brand-secondary);"></i> {{ __('portal.public.events') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('public.previous-events.index') }}">
-                                <i class="bi bi-chevron-right text-warning small me-1"></i> {{ __('portal.public.previous_events_reports') }}
+                                <i class="bi bi-chevron-right small me-1" style="color: var(--brand-secondary);"></i> {{ __('portal.public.previous_events_reports') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('login') }}">
-                                <i class="bi bi-chevron-right text-warning small me-1"></i> {{ __('portal.public.admin_login') }}
+                                <i class="bi bi-chevron-right small me-1" style="color: var(--brand-secondary);"></i> {{ __('portal.public.admin_login') }}
                             </a>
                         </li>
                     </ul>
@@ -253,7 +278,8 @@
                         {{ __('portal.public.transparency_text') }}
                     </p>
                     <div>
-                        <span class="badge bg-dark bg-opacity-75 text-warning border border-warning border-opacity-50 small p-2">
+                        <span class="badge bg-dark bg-opacity-75 small p-2"
+                              style="color: var(--brand-secondary); border: 1px solid rgba(var(--brand-secondary-rgb), 0.5);">
                             <i class="bi bi-shield-check me-1"></i> {{ __('portal.public.portal_notice') }}
                         </span>
                     </div>
@@ -264,7 +290,7 @@
 
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-light text-opacity-75 small">
                 <div>
-                    &copy; {{ date('Y') }} <strong>{{ __('common.app_name') }}</strong>. {{ __('common.copyright') }}
+                    &copy; {{ date('Y') }} <strong>{{ $appBranding->software_name }}</strong>. {{ __('common.copyright') }}
                 </div>
                 <div>
                     <span class="badge bg-secondary bg-opacity-25 text-light border border-secondary border-opacity-25">

@@ -29,6 +29,8 @@ class PublicComplaintController extends Controller
             return redirect()->route('login');
         }
 
+        $this->authorizePortalPermission('manage_devotee_complaints');
+
         $donor = auth()->user()->person;
         if (! $donor) {
             return redirect()->route('home')->with('error', __('portal.public.account_not_linked_error'));
@@ -66,6 +68,8 @@ class PublicComplaintController extends Controller
         if (! auth()->check()) {
             return redirect()->route('login');
         }
+
+        $this->authorizePortalPermission('manage_devotee_complaints');
 
         $donor = auth()->user()->person;
         if (! $donor) {
@@ -206,6 +210,8 @@ class PublicComplaintController extends Controller
             return redirect()->route('login');
         }
 
+        $this->authorizePortalPermission('manage_devotee_complaints', ['view_complaints', 'view_public_complaints']);
+
         $donor = auth()->user()->person;
         if (! $donor) {
             abort(403, __('portal.public.account_not_linked_error'));
@@ -240,6 +246,8 @@ class PublicComplaintController extends Controller
         if (! auth()->check()) {
             return redirect()->route('login');
         }
+
+        $this->authorizePortalPermission('manage_devotee_complaints', ['view_complaints', 'view_public_complaints']);
 
         $user = auth()->user();
         $donor = $user->person;

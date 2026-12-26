@@ -17,7 +17,15 @@ class Permission extends Model
         'name_bn',
         'description_en',
         'description_bn',
+        'is_active',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
 
     public function roles(): BelongsToMany
     {

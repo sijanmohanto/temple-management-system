@@ -10,7 +10,7 @@
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                 <div>
                     <h3 class="fw-bold mb-1 text-dark">
-                        <i class="bi bi-wallet2 text-danger me-2"></i> {{ __('devotee.my_payments_title') }}
+                        <i class="bi bi-wallet2 text-primary me-2"></i> {{ __('devotee.my_payments_title') }}
                     </h3>
                     <p class="text-muted small mb-0">{{ __('devotee.my_payments_subtitle') }}</p>
                 </div>
@@ -112,7 +112,7 @@
 <div class="offcanvas offcanvas-end shadow" tabindex="-1" id="paymentDetailsOffcanvas" aria-labelledby="offcanvasLabel" style="width: 480px;">
     <div class="offcanvas-header bg-light border-bottom">
         <h5 class="offcanvas-title fw-bold text-dark" id="offcanvasLabel">
-            <i class="bi bi-wallet2 text-danger me-2"></i> {{ __('devotee.payment_details_title') }}
+            <i class="bi bi-wallet2 text-primary me-2"></i> {{ __('devotee.payment_details_title') }}
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>

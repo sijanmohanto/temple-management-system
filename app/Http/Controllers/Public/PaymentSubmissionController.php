@@ -33,6 +33,8 @@ class PaymentSubmissionController extends Controller
             return redirect()->route('login')->with('warning', __('portal.public.login_required_to_pay'));
         }
 
+        $this->authorizePortalPermission('submit_public_payment');
+
         $donor = auth()->user()->person;
         if (! $donor) {
             return redirect()->route('public.events.show', $slug)->with('error', __('portal.public.account_not_linked_error'));
@@ -227,6 +229,8 @@ class PaymentSubmissionController extends Controller
             return redirect()->route('login');
         }
 
+        $this->authorizePortalPermission('view_devotee_payments', ['view_public_payments']);
+
         $donor = auth()->user()->person;
         if (! $donor) {
             return redirect()->route('home')->with('error', __('portal.public.account_not_linked_error'));
@@ -270,6 +274,8 @@ class PaymentSubmissionController extends Controller
         if (! auth()->check()) {
             return redirect()->route('login');
         }
+
+        $this->authorizePortalPermission('view_devotee_payments', ['view_public_payments']);
 
         $donor = auth()->user()->person;
         if (! $donor) {
@@ -344,6 +350,8 @@ class PaymentSubmissionController extends Controller
             abort(401);
         }
 
+        $this->authorizePortalPermission('view_devotee_payments', ['view_receipts', 'view_public_payments']);
+
         $donor = auth()->user()->person;
         if (! $donor) {
             abort(403, __('portal.public.account_not_linked_error'));
@@ -387,6 +395,8 @@ class PaymentSubmissionController extends Controller
         if (! auth()->check()) {
             abort(401);
         }
+
+        $this->authorizePortalPermission('view_devotee_payments', ['view_receipts', 'view_public_payments']);
 
         $donor = auth()->user()->person;
         if (! $donor) {
@@ -474,6 +484,8 @@ class PaymentSubmissionController extends Controller
         if (! auth()->check()) {
             abort(401);
         }
+
+        $this->authorizePortalPermission('view_devotee_payments', ['view_public_payments']);
 
         $payment = CollectionPayment::where('payment_code', $paymentCode)->firstOrFail();
 

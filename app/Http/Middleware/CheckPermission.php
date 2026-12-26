@@ -30,16 +30,18 @@ class CheckPermission
             ]);
         }
 
-        if ($user->hasRole('super_admin')) {
-            return $next($request);
-        }
-
         foreach ($permissions as $permGroup) {
             foreach (explode('|', $permGroup) as $perm) {
                 if ($user->hasPermission(trim($perm))) {
                     return $next($request);
                 }
             }
+        }
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'message' => __('auth.unauthorized_permission'),
+            ], 403);
         }
 
         abort(403, __('auth.unauthorized_permission'));

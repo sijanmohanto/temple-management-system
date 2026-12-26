@@ -27,6 +27,8 @@ class DevoteeProfileController extends Controller
      */
     public function edit(): View
     {
+        $this->authorizePortalPermission('manage_devotee_profile');
+
         $user = auth()->user();
         $person = $user->person;
 
@@ -41,6 +43,8 @@ class DevoteeProfileController extends Controller
      */
     public function requestOtp(Request $request): JsonResponse
     {
+        $this->authorizePortalPermission('manage_devotee_profile');
+
         $request->validate([
             'purpose' => ['required', 'string', 'in:profile_update,password_change,email_change'],
         ]);
@@ -79,6 +83,8 @@ class DevoteeProfileController extends Controller
      */
     public function update(Request $request): RedirectResponse
     {
+        $this->authorizePortalPermission('manage_devotee_profile');
+
         $user = auth()->user();
         $person = $user->person;
 
@@ -132,6 +138,8 @@ class DevoteeProfileController extends Controller
      */
     public function updatePassword(Request $request): RedirectResponse
     {
+        $this->authorizePortalPermission('manage_devotee_profile');
+
         $user = auth()->user();
         $person = $user->person;
 

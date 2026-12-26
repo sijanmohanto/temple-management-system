@@ -67,6 +67,7 @@ class LocalizationTest extends TestCase
             'datatables',
             'select2',
             'roles',
+            'system_admin',
         ];
 
         foreach ($files as $file) {

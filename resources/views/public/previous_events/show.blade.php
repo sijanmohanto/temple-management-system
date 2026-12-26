@@ -35,7 +35,8 @@
         <div class="position-relative" style="max-height: 400px; overflow: hidden; background: #1e1b18;">
             <img src="{{ $event->featured_image_url }}" alt="{{ $event->name }}" class="w-100" style="max-height: 400px; object-fit: cover; object-position: center;">
             <div class="position-absolute top-0 end-0 m-3">
-                <span class="badge bg-dark bg-opacity-75 text-warning border border-warning border-opacity-50 px-3 py-2 fs-6 shadow-sm">
+                <span class="badge bg-dark bg-opacity-75 px-3 py-2 fs-6 shadow-sm"
+                      style="color: var(--brand-secondary); border: 1px solid rgba(var(--brand-secondary-rgb), 0.55);">
                     {{ $event->event_year }}
                 </span>
             </div>
@@ -95,7 +96,7 @@
                 @if($event->venue)
                     <div class="col-md-6 d-flex align-items-center gap-2">
                         <div class="bg-light p-2 rounded border">
-                            <i class="bi bi-geo-alt text-danger fs-5"></i>
+                            <i class="bi bi-geo-alt fs-5" style="color: var(--brand-primary);"></i>
                         </div>
                         <div>
                             <div class="fw-semibold text-dark">{{ __('portal.public.venue') }}</div>

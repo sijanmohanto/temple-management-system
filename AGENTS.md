@@ -25,6 +25,7 @@ Always maintain high standards of code hygiene, server-enforced security, archit
    - Devotees, donors, volunteers, and committee members are **people**, not necessarily system users.
    - Do NOT force every person in the directory to have a `users` table record.
    - `users` is solely for system authentication, security roles, and permissions.
+   - **Singleton System Admin Isolation**: The **System Admin Portal** (`/2090` login, `/system-admin/*`) operates on a completely isolated `system_admin` guard/provider backed by `system_admins` with a database-enforced `singleton_key` unique constraint allowing strictly ONE System Admin account. Never add public System Admin registration, never promote `users` accounts to System Admin, and always keep portal feature toggles (`CheckPortalFeature`) and central permissions (`User::hasPermission` / `CheckPermission`) enforced server-side.
 2. **Centralized Financial Ledger**:
    - Every financial transaction must be recorded through balanced double-entry accounting.
    - Never count a transaction twice.

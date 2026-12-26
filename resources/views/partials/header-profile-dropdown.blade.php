@@ -52,7 +52,7 @@
                     </div>
                 @endif
                 <div class="mt-1">
-                    <span class="badge rounded-pill" style="background-color: rgba(117, 20, 28, 0.08); color: #75141c; font-size: 0.68rem; border: 1px solid rgba(117, 20, 28, 0.15);">
+                    <span class="badge rounded-pill" style="background-color: rgba(var(--brand-primary-rgb), 0.1); color: var(--brand-primary); font-size: 0.68rem; border: 1px solid rgba(var(--brand-primary-rgb), 0.2);">
                         {{ $headerUser->primary_role_title }}
                     </span>
                 </div>

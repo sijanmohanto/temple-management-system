@@ -181,6 +181,24 @@ A modular, secure enterprise web application designed for a Bengali Hindu temple
 - **Automated Test Suite**:
   - 35 tests (128 assertions) in `tests/Feature/Devotee` passing 100%.
 
+### 9. System Admin Portal & Central Governance (Completed & Verified)
+- **Singleton System Admin Architecture**:
+  - Isolated `system_admin` session guard, `system_admins` provider, and `system_admin_password_reset_tokens` broker.
+  - Database-level `singleton_key` unique constraint + model-level guard strictly enforcing **exactly one** System Admin account across concurrent requests.
+  - Secure CLI provisioning and recovery (`php artisan system-admin:create` and `php artisan system-admin:recover`) with zero hardcoded secrets and no public registration routes.
+- **Dedicated `/2090` Authentication & Forgot Password**:
+  - Dedicated slate/indigo Control Center layout separated from Admin/Treasurer/Devotee/Committee portals.
+  - Rate-limited login, session regeneration/invalidation, non-enumerating Forgot Password dispatch, single-use hashed 30-minute expiring reset tokens, and CSRF protection.
+- **Global Software Branding & Settings (`SoftwareSettingService`)**:
+  - Centrally manage Software Name, Subtitle, Primary & Secondary Hex Colors, Logo, and Favicon (stored under `storage/app/public/branding/...` with post-commit obsolete asset cleanup and `Cache::rememberForever` invalidation).
+  - Applied dynamically across Admin, Treasurer, Devotee, Committee, Public, Guest, and System Admin layouts via shared `$appBranding` composer and `partials/branding-styles.blade.php`.
+- **Central Permission Registry & Portal-Wise Permissions (`PortalPermissionService`)**:
+  - Register new active/inactive permissions centrally with unique snake_case slugs and bilingual titles/descriptions.
+  - Independently enable/disable permissions per portal (**Admin**, **Treasurer**, **Devotee**, **Committee**) via AJAX toggles with Toastr feedback and transaction-safe audit logging.
+- **Portal & Feature Control (`PortalFeatureService` & `CheckPortalFeature` Middleware)**:
+  - Hierarchical parent menu and submenu/feature registry (`portal_features` and `portal_feature_settings`).
+  - Disabling any parent menu or child feature hides it in portal navigation (`sidebar.blade.php`, `layouts/public.blade.php`) AND blocks direct route access and AJAX endpoints (`403 Forbidden`) without bypassing permission checks when re-enabled.
+
 ---
 
 ## Directory & Setup
@@ -189,16 +207,31 @@ The project is hosted in WAMP64:
 - **Physical Web Root**: `E:\wamp64\www\temple-management-system`
 - **Convenience Junction**: `E:\wamp64\temple-management-system` (points directly to `www\temple-management-system`)
 
-### 1. Database Migration & Seeding
+### 1. Database Migration, Seeding & Initial System Admin Provisioning
 
 Run migrations (safe, non-destructive):
 ```bash
 php artisan migrate
 ```
 
-Seed initial foundation, event categories, and permissions:
+Seed initial foundation, roles, permissions, event categories, and System Admin feature registry:
 ```bash
 php artisan db:seed
+```
+
+Provision the single System Admin account securely via Artisan CLI (interactive prompts for email and password):
+```bash
+php artisan system-admin:create
+```
+
+If server-side credential recovery is ever needed:
+```bash
+php artisan system-admin:recover
+```
+
+Ensure the public storage symlink exists for uploaded logos and favicons:
+```bash
+php artisan storage:link
 ```
 
 ### 2. Running Automated Tests

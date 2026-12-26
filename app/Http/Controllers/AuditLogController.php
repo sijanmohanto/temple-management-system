@@ -18,7 +18,7 @@ class AuditLogController extends Controller
             return $this->dataTableResponse($request);
         }
 
-        $logs = AuditLog::with('user.roles')
+        $logs = AuditLog::with(['user.roles', 'systemAdmin'])
             ->latest()
             ->paginate(25)
             ->withQueryString();
@@ -36,7 +36,7 @@ class AuditLogController extends Controller
         $length = $request->integer('length', 25);
         $searchValue = trim($request->input('search.value', ''));
 
-        $query = AuditLog::query()->with('user.roles');
+        $query = AuditLog::query()->with(['user.roles', 'systemAdmin']);
         $totalRecords = AuditLog::count();
 
         if (! empty($searchValue)) {
@@ -80,7 +80,10 @@ class AuditLogController extends Controller
             $idHtml = '<span class="text-muted small">#'.$log->id.'</span>';
             $timeHtml = '<span class="text-nowrap text-muted small">'.e($log->created_at->timezone($timezone)->format('Y-m-d H:i:s')).'</span>';
 
-            if ($log->user) {
+            if ($log->systemAdmin) {
+                $userHtml = '<span class="badge bg-dark me-1">System Admin</span>'
+                    .'<span class="fw-semibold">'.e($log->systemAdmin->name).'</span>';
+            } elseif ($log->user) {
                 $roleSlug = $log->user->roles->first()?->slug ?? 'devotee';
                 $roleTitle = $log->user->primary_role_title;
                 $userHtml = '<span class="badge badge-role-'.e($roleSlug).' me-1">'.e($roleTitle).'</span>'

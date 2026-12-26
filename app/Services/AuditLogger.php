@@ -14,8 +14,20 @@ class AuditLogger
      */
     public static function log(string $action, string $description, ?Model $model = null, array $properties = []): AuditLog
     {
+        $webUserId = Auth::guard('web')->check() ? Auth::guard('web')->id() : null;
+        $systemAdminId = Auth::guard('system_admin')->check() ? Auth::guard('system_admin')->id() : null;
+
+        $actorType = null;
+        if ($systemAdminId !== null) {
+            $actorType = 'system_admin';
+        } elseif ($webUserId !== null) {
+            $actorType = 'user';
+        }
+
         return AuditLog::create([
-            'user_id' => Auth::id(),
+            'user_id' => $webUserId,
+            'system_admin_id' => $systemAdminId,
+            'actor_type' => $actorType,
             'action' => $action,
             'description' => $description,
             'model_type' => $model ? get_class($model) : null,

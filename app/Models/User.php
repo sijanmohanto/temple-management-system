@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\PortalPermissionService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -98,15 +99,25 @@ class User extends Authenticatable
      */
     public function hasPermission(string $permissionSlug): bool
     {
-        // Super admin has all permissions implicitly
-        if ($this->hasRole('super_admin')) {
-            return true;
+        $permMap = app(PortalPermissionService::class)->getActivePermissionMap();
+
+        if (array_key_exists($permissionSlug, $permMap)) {
+            if (! $permMap[$permissionSlug]) {
+                return false;
+            }
+
+            foreach ($this->roles as $role) {
+                if ($role->permissions->where('is_active', true)->contains('slug', $permissionSlug)) {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
-        foreach ($this->roles as $role) {
-            if ($role->permissions->contains('slug', $permissionSlug)) {
-                return true;
-            }
+        // Unregistered/legacy ability fallback for super_admin
+        if ($this->hasRole('super_admin')) {
+            return true;
         }
 
         return false;
@@ -117,10 +128,6 @@ class User extends Authenticatable
      */
     public function hasAnyPermission(array $permissions): bool
     {
-        if ($this->hasRole('super_admin')) {
-            return true;
-        }
-
         foreach ($permissions as $permission) {
             if ($this->hasPermission($permission)) {
                 return true;
@@ -128,6 +135,28 @@ class User extends Authenticatable
         }
 
         return false;
+    }
+
+    /**
+     * Resolve managed portal keys belonging to this user based on assigned roles.
+     *
+     * @return array<int, string>
+     */
+    public function getPortalKeys(): array
+    {
+        $portals = [];
+
+        foreach ($this->roles as $role) {
+            match ($role->slug) {
+                'super_admin', 'temple_admin' => $portals[] = 'admin',
+                'treasurer' => $portals[] = 'treasurer',
+                'devotee' => $portals[] = 'devotee',
+                'committee_member' => $portals[] = 'committee',
+                default => null,
+            };
+        }
+
+        return array_values(array_unique($portals));
     }
 
     /**

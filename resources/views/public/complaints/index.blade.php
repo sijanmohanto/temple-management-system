@@ -1,6 +1,6 @@
 @extends(auth()->check() ? 'layouts.app' : 'layouts.public')
 
-@section('title', __('portal.public.my_complaints') . ' — ' . __('common.app_name'))
+@section('title', __('portal.public.my_complaints') . ' — ' . $appBranding->software_name)
 
 @section('content')
 <div class="py-2">
@@ -17,25 +17,6 @@
             </li>
         </ol>
     </nav>
-
-    <!-- Header Banner -->
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="background: linear-gradient(135deg, #4a154b 0%, #611f69 50%, #0d6efd 100%);">
-        <div class="card-body p-4 p-md-5 text-white">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-                <div>
-                    <h1 class="h2 fw-bold mb-1">{{ __('portal.public.my_complaints') }}</h1>
-                    <p class="text-white-50 mb-0 fs-6">
-                        {{ app()->getLocale() === 'bn' && !empty($donor->name_bn) ? $donor->name_bn : $donor->name_en }} — {{ __('portal.public.my_complaints_subtitle') }}
-                    </p>
-                </div>
-                <div>
-                    <a href="{{ route('public.complaints.create') }}" class="btn btn-warning text-dark fw-semibold">
-                        <i class="bi bi-plus-circle me-1"></i> {{ __('portal.public.submit_complaint') }}
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
 
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">

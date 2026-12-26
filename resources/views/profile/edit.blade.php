@@ -2,30 +2,6 @@
 
 @section('title', __('common.profile_settings'))
 
-@push('styles')
-<style>
-    .temple-btn-maroon,
-    .btn.temple-btn-maroon {
-        background: linear-gradient(135deg, #75141c, #560e15) !important;
-        border: 1px solid #560e15 !important;
-        color: #ffffff !important;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(117, 20, 28, 0.25);
-        transition: all 0.2s ease-in-out;
-    }
-    .temple-btn-maroon:hover,
-    .btn.temple-btn-maroon:hover,
-    .temple-btn-maroon:focus,
-    .btn.temple-btn-maroon:focus {
-        background: linear-gradient(135deg, #560e15, #3b090e) !important;
-        border-color: #3b090e !important;
-        color: #ffffff !important;
-        box-shadow: 0 6px 16px rgba(117, 20, 28, 0.45);
-        transform: translateY(-1px);
-    }
-</style>
-@endpush
-
 @section('content')
 <div class="container-fluid px-0">
     <!-- Header -->
@@ -34,7 +10,7 @@
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                 <div>
                     <h3 class="fw-bold mb-1 text-dark">
-                        <i class="bi bi-person-gear text-danger me-2"></i> {{ __('common.profile_settings') }}
+                        <i class="bi bi-person-gear text-primary me-2"></i> {{ __('common.profile_settings') }}
                     </h3>
                     <p class="text-muted small mb-0">{{ __('devotee.profile_settings_subtitle') }}</p>
                 </div>
@@ -146,8 +122,7 @@
 
                         <div class="d-flex justify-content-end pt-2">
                             <button type="submit"
-                                    class="btn temple-btn-maroon px-4 py-2 fw-semibold rounded-pill shadow-sm text-white"
-                                    style="background: linear-gradient(135deg, #75141c, #560e15) !important; border: 1px solid #560e15 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(117, 20, 28, 0.3);">
+                                    class="btn temple-btn-maroon px-4 py-2 fw-semibold rounded-pill shadow-sm text-white">
                                 <i class="bi bi-check-circle-fill me-1"></i> {{ __('common.save_changes') }}
                             </button>
                         </div>
@@ -161,7 +136,7 @@
             <div class="card border-0 shadow-sm rounded-4 h-100">
                 <div class="card-header bg-white py-3 px-4 border-bottom">
                     <h5 class="fw-bold mb-0 text-dark">
-                        <i class="bi bi-shield-lock text-danger me-2"></i> {{ __('auth.password_label') }}
+                        <i class="bi bi-shield-lock text-primary me-2"></i> {{ __('auth.password_label') }}
                     </h5>
                 </div>
                 <div class="card-body p-4">
@@ -213,8 +188,7 @@
 
                         <div class="d-flex justify-content-end pt-2">
                             <button type="submit"
-                                    class="btn temple-btn-maroon px-4 py-2 fw-semibold rounded-pill shadow-sm text-white"
-                                    style="background: linear-gradient(135deg, #75141c, #560e15) !important; border: 1px solid #560e15 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(117, 20, 28, 0.3);">
+                                    class="btn temple-btn-maroon px-4 py-2 fw-semibold rounded-pill shadow-sm text-white">
                                 <i class="bi bi-shield-lock-fill me-1"></i> {{ __('devotee.update_password_btn') }}
                             </button>
                         </div>
