@@ -2,30 +2,6 @@
 
 @section('title', __('devotee.profile_settings_title'))
 
-@push('styles')
-<style>
-    .temple-btn-maroon,
-    .btn.temple-btn-maroon {
-        background: linear-gradient(135deg, #75141c, #560e15) !important;
-        border: 1px solid #560e15 !important;
-        color: #ffffff !important;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(117, 20, 28, 0.25);
-        transition: all 0.2s ease-in-out;
-    }
-    .temple-btn-maroon:hover,
-    .btn.temple-btn-maroon:hover,
-    .temple-btn-maroon:focus,
-    .btn.temple-btn-maroon:focus {
-        background: linear-gradient(135deg, #560e15, #3b090e) !important;
-        border-color: #3b090e !important;
-        color: #ffffff !important;
-        box-shadow: 0 6px 16px rgba(117, 20, 28, 0.45);
-        transform: translateY(-1px);
-    }
-</style>
-@endpush
-
 @section('content')
 <div class="container-fluid px-0">
     <!-- Header -->
@@ -34,7 +10,7 @@
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                 <div>
                     <h3 class="fw-bold mb-1 text-dark">
-                        <i class="bi bi-person-gear text-danger me-2"></i> {{ __('devotee.profile_settings_title') }}
+                        <i class="bi bi-person-gear text-primary me-2"></i> {{ __('devotee.profile_settings_title') }}
                     </h3>
                     <p class="text-muted small mb-0">{{ __('devotee.profile_settings_subtitle') }}</p>
                 </div>
@@ -147,7 +123,7 @@
 
                         @if($hasRegisteredEmail)
                             <div class="pt-2">
-                                <button type="button" class="btn temple-btn-maroon px-4 py-2 rounded-pill fw-semibold shadow-sm text-white" id="btnInitiateProfileSave" style="background: linear-gradient(135deg, #75141c, #560e15) !important; border: 1px solid #560e15 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(117, 20, 28, 0.3);">
+                                <button type="button" class="btn temple-btn-maroon px-4 py-2 rounded-pill fw-semibold shadow-sm text-white" id="btnInitiateProfileSave">
                                     <i class="bi bi-check-circle-fill me-1"></i> {{ __('devotee.save_profile_changes') }}
                                 </button>
                             </div>
@@ -162,7 +138,7 @@
             <div class="card border-0 shadow-sm rounded-4 mb-4">
                 <div class="card-header bg-white border-bottom py-3 px-4">
                     <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
-                        <i class="bi bi-shield-lock text-danger me-2"></i> {{ __('devotee.change_password_title') }}
+                        <i class="bi bi-shield-lock text-primary me-2"></i> {{ __('devotee.change_password_title') }}
                     </h5>
                 </div>
                 <div class="card-body p-4">
@@ -205,7 +181,7 @@
                                 <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" required minlength="8">
                             </div>
 
-                            <button type="button" class="btn temple-btn-maroon w-100 py-2 rounded-pill fw-semibold shadow-sm text-white" id="btnInitiatePasswordSave" style="background: linear-gradient(135deg, #75141c, #560e15) !important; border: 1px solid #560e15 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(117, 20, 28, 0.3);">
+                            <button type="button" class="btn temple-btn-maroon w-100 py-2 rounded-pill fw-semibold shadow-sm text-white" id="btnInitiatePasswordSave">
                                 <i class="bi bi-shield-lock-fill me-1"></i> {{ __('devotee.update_password_btn') }}
                             </button>
                         </form>
@@ -222,7 +198,7 @@
         <div class="modal-content rounded-4 border-0 shadow">
             <div class="modal-header border-bottom py-3 px-4">
                 <h5 class="modal-title fw-bold text-dark d-flex align-items-center" id="otpModalLabel">
-                    <i class="bi bi-shield-lock-fill text-danger me-2"></i>
+                    <i class="bi bi-shield-lock-fill text-primary me-2"></i>
                     {{ __('devotee.otp_modal_title') }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="otpModalCloseBtn"></button>
@@ -231,7 +207,7 @@
             <div class="modal-body p-4 text-center">
                 <!-- State 1: Sending OTP in Progress -->
                 <div id="otpSendingState" class="py-4">
-                    <div class="spinner-border text-danger mb-3" style="width: 3rem; height: 3rem;" role="status">
+                    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
                         <span class="visually-hidden">Loading...</span>
                     </div>
                     <h5 class="fw-bold text-dark mb-2">{{ __('devotee.otp_sending_title') }}</h5>
@@ -269,7 +245,7 @@
                             <span class="text-muted me-1"><i class="bi bi-clock me-1"></i></span>
                             <span class="fw-semibold text-secondary" id="otpCountdownTimer">01:00</span>
                         </div>
-                        <button type="button" class="btn btn-sm btn-outline-danger" id="modalResendOtpBtn" disabled>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="modalResendOtpBtn" disabled>
                             <i class="bi bi-arrow-clockwise me-1"></i> {{ __('devotee.otp_resend_btn') }}
                         </button>
                     </div>
@@ -280,7 +256,7 @@
                 <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal">
                     {{ __('common.cancel') }}
                 </button>
-                <button type="button" class="btn temple-btn-maroon btn-sm px-4 d-none fw-semibold shadow-sm text-white" id="modalVerifySubmitBtn" style="background: linear-gradient(135deg, #75141c, #560e15) !important; border: 1px solid #560e15 !important; color: #ffffff !important;">
+                <button type="button" class="btn temple-btn-maroon btn-sm px-4 d-none fw-semibold shadow-sm text-white" id="modalVerifySubmitBtn">
                     <i class="bi bi-shield-check me-1"></i> {{ __('devotee.otp_verify_btn') }}
                 </button>
             </div>

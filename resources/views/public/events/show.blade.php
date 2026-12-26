@@ -35,7 +35,8 @@
         <div class="position-relative" style="max-height: 400px; overflow: hidden; background: #1e1b18;">
             <img src="{{ $event->featured_image_url }}" alt="{{ $event->name }}" class="w-100" style="max-height: 400px; object-fit: cover; object-position: center;">
             <div class="position-absolute top-0 end-0 m-3">
-                <span class="badge bg-dark bg-opacity-75 text-warning border border-warning border-opacity-50 px-3 py-2 fs-6 shadow-sm">
+                <span class="badge bg-dark bg-opacity-75 px-3 py-2 fs-6 shadow-sm"
+                      style="color: var(--brand-secondary); border: 1px solid rgba(var(--brand-secondary-rgb), 0.55);">
                     {{ $event->event_year }}
                 </span>
             </div>
@@ -89,7 +90,7 @@
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
                     <div>
                         <h4 class="fw-bold text-dark mb-1">
-                            <i class="bi bi-wallet2 text-warning me-2"></i>{{ __('portal.public.collection_summary_title') }}
+                            <i class="bi bi-wallet2 me-2" style="color: var(--brand-secondary);"></i>{{ __('portal.public.collection_summary_title') }}
                         </h4>
                         <p class="text-muted small mb-0">{{ __('portal.public.verified_notice') }}</p>
                     </div>
@@ -100,7 +101,7 @@
                             </span>
                         @endif
                         @if($event->status !== 'closed')
-                            <a href="{{ route('public.events.pay', $event->slug) }}" class="btn btn-outline-danger shadow-sm btn-sm px-3 py-2 fw-semibold">
+                            <a href="{{ route('public.events.pay', $event->slug) }}" class="btn btn-outline-primary shadow-sm btn-sm px-3 py-2 fw-semibold">
                                 <i class="bi bi-wallet2 me-1"></i> {{ __('portal.public.make_payment_btn') }}
                             </a>
                         @endif
@@ -231,7 +232,7 @@
                     <div class="col-md-4">
                         <div class="p-3 rounded-3 bg-light border h-100">
                             <div class="text-muted small mb-1">
-                                <i class="bi bi-geo-alt text-danger me-1"></i> {{ __('portal.public.venue') }}
+                                <i class="bi bi-geo-alt me-1" style="color: var(--brand-primary);"></i> {{ __('portal.public.venue') }}
                             </div>
                             <div class="fw-bold text-dark fs-6">
                                 {{ $event->venue }}
@@ -245,7 +246,7 @@
                     <div class="col-md-4">
                         <div class="p-3 rounded-3 bg-light border h-100">
                             <div class="text-muted small mb-1">
-                                <i class="bi bi-clock-history text-warning me-1"></i> {{ __('portal.public.collection_period') }}
+                                <i class="bi bi-clock-history me-1" style="color: var(--brand-secondary);"></i> {{ __('portal.public.collection_period') }}
                             </div>
                             <div class="fw-bold text-dark fs-6">
                                 {{ $event->collection_start_date?->format('d M Y') }} — {{ $event->collection_end_date?->format('d M Y') }}
@@ -496,7 +497,7 @@
         <div class="modal-content rounded-4 border-0 shadow">
             <div class="modal-header border-bottom">
                 <h5 class="modal-title fw-bold text-dark" id="donorComplaintModalLabel">
-                    <i class="bi bi-flag text-warning me-2"></i>{{ __('portal.public.complaint_modal_title') }}
+                    <i class="bi bi-flag me-2" style="color: var(--brand-secondary);"></i>{{ __('portal.public.complaint_modal_title') }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -556,7 +557,7 @@
 
                 <div class="modal-footer border-top bg-light">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ __('portal.public.close') }}</button>
-                    <button type="submit" class="btn btn-warning btn-sm fw-semibold" id="complaintSubmitBtn">
+                    <button type="submit" class="btn btn-brand-secondary btn-sm fw-semibold" id="complaintSubmitBtn">
                         <span class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true" id="complaintSubmitSpinner"></span>
                         <i class="bi bi-send me-1" id="complaintSubmitIcon"></i> {{ __('portal.public.complaint_submit_btn') }}
                     </button>

@@ -47,6 +47,15 @@ use App\Http\Controllers\PublicPortal\PublicEventController;
 use App\Http\Controllers\PublicPortal\PublicPaymentController;
 use App\Http\Controllers\PublicPortal\ReceiverAccountController;
 use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\SystemAdmin\AuthController as SystemAdminAuthController;
+use App\Http\Controllers\SystemAdmin\DashboardController as SystemAdminDashboardController;
+use App\Http\Controllers\SystemAdmin\ForgotPasswordController as SystemAdminForgotPasswordController;
+use App\Http\Controllers\SystemAdmin\PermissionController as SystemAdminPermissionController;
+use App\Http\Controllers\SystemAdmin\PortalFeatureController as SystemAdminPortalFeatureController;
+use App\Http\Controllers\SystemAdmin\PortalPermissionController as SystemAdminPortalPermissionController;
+use App\Http\Controllers\SystemAdmin\ProfileController as SystemAdminProfileController;
+use App\Http\Controllers\SystemAdmin\ResetPasswordController as SystemAdminResetPasswordController;
+use App\Http\Controllers\SystemAdmin\SoftwareSettingController as SystemAdminSoftwareSettingController;
 use App\Http\Controllers\Volunteers\DutyAssignmentController;
 use App\Http\Controllers\Volunteers\DutyAttendanceController;
 use App\Http\Controllers\Volunteers\ServiceCategoryController;
@@ -573,4 +582,63 @@ Route::middleware('auth')->group(function () {
             return view('modules.finance_preview');
         })->name('finance.overview');
     });
+});
+
+/*
+|--------------------------------------------------------------------------
+| System Admin Portal Authentication Routes (/2090 — Strictly No Registration)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('system_admin.guest')->prefix('2090')->name('system_admin.')->group(function () {
+    Route::get('/', [SystemAdminAuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/', [SystemAdminAuthController::class, 'login'])->name('login.submit');
+
+    Route::get('/forgot-password', [SystemAdminForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+    Route::post('/forgot-password', [SystemAdminForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+
+    Route::get('/reset-password/{token}', [SystemAdminResetPasswordController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [SystemAdminResetPasswordController::class, 'reset'])->name('password.update');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Authenticated System Admin Portal Routes (Isolated Guard)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('system_admin.auth')->prefix('system-admin')->name('system_admin.')->group(function () {
+    Route::post('/logout', [SystemAdminAuthController::class, 'logout'])->name('logout');
+
+    // Dashboard
+    Route::get('/dashboard', [SystemAdminDashboardController::class, 'index'])->name('dashboard');
+
+    // Software Branding & General Settings
+    Route::get('/settings', [SystemAdminSoftwareSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [SystemAdminSoftwareSettingController::class, 'update'])->name('settings.update');
+
+    // Central Permission Management
+    Route::get('/permissions', [SystemAdminPermissionController::class, 'index'])->name('permissions.index');
+    Route::get('/permissions/create', [SystemAdminPermissionController::class, 'create'])->name('permissions.create');
+    Route::post('/permissions', [SystemAdminPermissionController::class, 'store'])->name('permissions.store');
+    Route::post('/permissions/{permission}/toggle-status', [SystemAdminPermissionController::class, 'toggleStatus'])->name('permissions.toggle-status');
+
+    // Portal-Wise Permission Management
+    Route::get('/portal-permissions/{portal}', [SystemAdminPortalPermissionController::class, 'index'])
+        ->whereIn('portal', ['admin', 'treasurer', 'devotee', 'committee'])
+        ->name('portal-permissions.index');
+    Route::post('/portal-permissions/{portal}/toggle', [SystemAdminPortalPermissionController::class, 'toggle'])
+        ->whereIn('portal', ['admin', 'treasurer', 'devotee', 'committee'])
+        ->name('portal-permissions.toggle');
+
+    // Portal & Feature Control
+    Route::get('/portals/{portal}', [SystemAdminPortalFeatureController::class, 'index'])
+        ->whereIn('portal', ['admin', 'treasurer', 'devotee', 'committee'])
+        ->name('portals.index');
+    Route::post('/portals/{portal}/toggle', [SystemAdminPortalFeatureController::class, 'toggle'])
+        ->whereIn('portal', ['admin', 'treasurer', 'devotee', 'committee'])
+        ->name('portals.toggle');
+
+    // System Admin Account Profile & Password
+    Route::get('/profile', [SystemAdminProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [SystemAdminProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [SystemAdminProfileController::class, 'updatePassword'])->name('profile.password.update');
 });

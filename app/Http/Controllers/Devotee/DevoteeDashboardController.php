@@ -17,6 +17,8 @@ class DevoteeDashboardController extends Controller
      */
     public function index(Request $request): View
     {
+        $this->authorizePortalPermission('view_devotee_dashboard');
+
         $user = auth()->user();
         $person = $user->person;
 

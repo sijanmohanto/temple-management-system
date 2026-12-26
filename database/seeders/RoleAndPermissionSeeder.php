@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Permission;
 use App\Models\Role;
+use App\Services\PortalPermissionService;
 use Illuminate\Database\Seeder;
 
 class RoleAndPermissionSeeder extends Seeder
@@ -15,6 +16,14 @@ class RoleAndPermissionSeeder extends Seeder
     {
         $permissions = [
             // System
+            [
+                'slug' => 'view_admin_dashboard',
+                'module' => 'system',
+                'name_en' => 'Portal Dashboard Access',
+                'name_bn' => 'পোর্টাল ড্যাশবোর্ড প্রবেশাধিকার',
+                'description_en' => 'Access the main portal overview dashboard and metrics',
+                'description_bn' => 'মূল পোর্টাল ড্যাশবোর্ড ও পরিসংখ্যান দর্শন',
+            ],
             [
                 'slug' => 'manage_users',
                 'module' => 'system',
@@ -72,6 +81,22 @@ class RoleAndPermissionSeeder extends Seeder
                 'name_bn' => 'কমিটি ও পদবি ব্যবস্থাপনা',
                 'description_en' => 'Manage executive committee terms, designations, and monthly contributions',
                 'description_bn' => 'কার্যনির্বাহী কমিটির মেয়াদ, পদবি ও মাসিক চাঁদা পরিচালনা',
+            ],
+            [
+                'slug' => 'view_devotee_passwords',
+                'module' => 'people',
+                'name_en' => 'View Devotee Passwords',
+                'name_bn' => 'ভক্তের পাসওয়ার্ড দর্শন',
+                'description_en' => 'Decrypt and reveal devotee account passwords in protected admin views',
+                'description_bn' => 'সুরক্ষিত অ্যাডমিন প্যানেলে ভক্তের অ্যাকাউন্টের পাসওয়ার্ড ডিক্রিপ্ট করে দেখা',
+            ],
+            [
+                'slug' => 'update_devotee_passwords',
+                'module' => 'people',
+                'name_en' => 'Update Devotee Passwords',
+                'name_bn' => 'ভক্তের পাসওয়ার্ড পরিবর্তন',
+                'description_en' => 'Reset and update devotee login passwords and credentials',
+                'description_bn' => 'ভক্তের লগইন পাসওয়ার্ড ও প্রমাণপত্র রিসেট ও হালনাগাদ করা',
             ],
 
             // Events & Puja
@@ -905,6 +930,48 @@ class RoleAndPermissionSeeder extends Seeder
                 'description_en' => 'Export volunteer rosters, service history and attendance to CSV or print',
                 'description_bn' => 'সেবক রোস্টার, সেবার ইতিহাস ও উপস্থিতি সিএসভি বা প্রিন্ট ফরম্যাটে ডাউনলোড করা',
             ],
+
+            // Devotee Self-Service Portal
+            [
+                'slug' => 'view_devotee_dashboard',
+                'module' => 'devotee',
+                'name_en' => 'Devotee Dashboard Access',
+                'name_bn' => 'ভক্ত ড্যাশবোর্ড প্রবেশাধিকার',
+                'description_en' => 'View personal devotee dashboard, pledge summary, and active puja cards',
+                'description_bn' => 'ভক্তের ব্যক্তিগত ড্যাশবোর্ড ও চলমান পূজা কার্ড দেখা',
+            ],
+            [
+                'slug' => 'manage_devotee_profile',
+                'module' => 'devotee',
+                'name_en' => 'Manage Own Devotee Profile',
+                'name_bn' => 'নিজস্ব ভক্ত প্রোফাইল পরিচালনা',
+                'description_en' => 'View and update own devotee contact info and password via Email OTP',
+                'description_bn' => 'ইমেইল ওটিপি যাচাইয়ের মাধ্যমে নিজস্ব ভক্ত প্রোফাইল ও পাসওয়ার্ড পরিবর্তন',
+            ],
+            [
+                'slug' => 'view_devotee_payments',
+                'module' => 'devotee',
+                'name_en' => 'View My Payments & Contributions',
+                'name_bn' => 'আমার অনুদান ও পেমেন্ট ইতিহাস দর্শন',
+                'description_en' => 'Browse own payment history, contribution proofs, and official receipts',
+                'description_bn' => 'নিজস্ব অনুদানের ইতিহাস, পেমেন্ট প্রমাণ ও রসিদ দেখা',
+            ],
+            [
+                'slug' => 'submit_public_payment',
+                'module' => 'devotee',
+                'name_en' => 'Submit Online Event Payment',
+                'name_bn' => 'অনলাইন পূজা ও অনুদান পেমেন্ট দাখিল',
+                'description_en' => 'Submit online MFS or bank donation payments for active events',
+                'description_bn' => 'সক্রিয় পূজা ও অনুষ্ঠানে অনলাইনে অনুদান ও চাঁদা দাখিল করা',
+            ],
+            [
+                'slug' => 'manage_devotee_complaints',
+                'module' => 'devotee',
+                'name_en' => 'Manage My Complaints',
+                'name_bn' => 'আমার অভিযোগ ও মতামত পরিচালনা',
+                'description_en' => 'Submit and view personal complaints and temple responses',
+                'description_bn' => 'ব্যক্তিগত অভিযোগ দাখিল এবং কর্তৃপক্ষের উত্তর দেখা',
+            ],
         ];
 
         $permissionModels = [];
@@ -933,6 +1000,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'description_bn' => 'মন্দির উৎসব, দৈনন্দিন সেবা, ভেন্যু ও সদস্য সেবার সার্বিক প্রশাসনিক দায়িত্ব।',
                 'is_system' => true,
                 'permissions' => [
+                    'view_admin_dashboard',
                     'view_people', 'manage_people', 'manage_committee',
                     'view_events', 'manage_events', 'manage_event_categories', 'close_events', 'reopen_events', 'adjust_closed_events', 'view_event_audit',
                     'record_donations', 'view_financial_reports',
@@ -969,6 +1037,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'description_bn' => 'আর্থিক হেফাজত, কেন্দ্রীয় খতিয়ান তত্ত্বাবধান, ভাউচার যাচাই এবং আর্থিক প্রতিবেদন প্রস্তুতকরণ।',
                 'is_system' => true,
                 'permissions' => [
+                    'view_admin_dashboard',
                     'view_people',
                     'view_events', 'view_event_audit',
                     'view_finance_dashboard', 'view_accounts', 'manage_accounts', 'view_journals',
@@ -1004,6 +1073,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'description_bn' => 'কার্যনির্বাহী সভায় অংশগ্রহণ, মাসিক চাঁদা প্রদান, উৎসব পরিকল্পনা ও হিসাব বিবরণী পর্যালোচনা।',
                 'is_system' => true,
                 'permissions' => [
+                    'view_admin_dashboard',
                     'view_people',
                     'view_events', 'view_event_audit',
                     'view_finance_dashboard', 'view_accounts', 'view_journals', 'view_financial_reports',
@@ -1034,6 +1104,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'description_bn' => 'অর্পণকৃত সেবা দায়িত্ব পালন, অনুষ্ঠান পরিচালনা, ভক্ত শৃঙ্খলা ও অনুদান কাউন্টারে সহায়তা।',
                 'is_system' => true,
                 'permissions' => [
+                    'view_admin_dashboard',
                     'view_events',
                     'record_donations',
                     'view_pledges', 'view_collections', 'record_collections', 'view_receipts',
@@ -1052,6 +1123,11 @@ class RoleAndPermissionSeeder extends Seeder
                     'view_events',
                     'view_venues',
                     'view_daily_tasks',
+                    'view_devotee_dashboard',
+                    'manage_devotee_profile',
+                    'view_devotee_payments',
+                    'submit_public_payment',
+                    'manage_devotee_complaints',
                 ],
             ],
         ];
@@ -1074,5 +1150,7 @@ class RoleAndPermissionSeeder extends Seeder
 
             $role->permissions()->sync($permIds);
         }
+
+        app(PortalPermissionService::class)->clearCache();
     }
 }

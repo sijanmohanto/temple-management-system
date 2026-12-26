@@ -44,7 +44,10 @@
                                     {{ $log->created_at->timezone(config('app.timezone'))->format('Y-m-d H:i:s') }}
                                 </td>
                                 <td class="fw-semibold">
-                                    @if($log->user)
+                                    @if($log->systemAdmin)
+                                        <span class="badge bg-dark me-1">System Admin</span>
+                                        {{ $log->systemAdmin->name }}
+                                    @elseif($log->user)
                                         <span class="badge badge-role-{{ $log->user->roles->first()?->slug ?? 'devotee' }} me-1">
                                             {{ $log->user->primary_role_title }}
                                         </span>

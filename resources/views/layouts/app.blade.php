@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', __('common.app_name')) — {{ __('common.app_name') }}</title>
+    <title>@yield('title', $appBranding->software_name) — {{ $appBranding->software_name }}</title>
+
+    @if(!empty($appBranding->favicon_url))
+        <link rel="icon" href="{{ $appBranding->favicon_url }}">
+    @endif
 
     <!-- Bootstrap 5 CSS -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap/bootstrap.min.css') }}">
@@ -21,6 +25,7 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/datatables/responsive.bootstrap5.min.css') }}">
     <!-- Custom Temple Theme -->
     <link rel="stylesheet" href="{{ asset('assets/css/temple-theme.css') }}?v={{ file_exists(public_path('assets/css/temple-theme.css')) ? filemtime(public_path('assets/css/temple-theme.css')) : '1.0' }}">
+    @include('partials.branding-styles')
 
     @stack('styles')
 </head>

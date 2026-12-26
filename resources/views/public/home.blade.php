@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', __('portal.public.home') . ' — ' . __('common.app_name'))
+@section('title', __('portal.public.home') . ' — ' . $appBranding->software_name)
 
 @section('content')
 <div class="py-2">
@@ -8,8 +8,9 @@
     <div class="public-hero p-4 p-md-5 mb-5 shadow-sm">
         <div class="row align-items-center g-4">
             <div class="col-lg-8">
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-warning bg-opacity-25 text-warning fw-semibold small mb-3 border border-warning border-opacity-50">
-                    <span class="temple-emblem" style="width: 22px; height: 22px; font-size: 0.75rem; background: var(--temple-gold); color: #ffffff;">ॐ</span>
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill fw-semibold small mb-3"
+                     style="background: rgba(var(--brand-secondary-rgb), 0.22); color: #ffffff; border: 1px solid rgba(var(--brand-secondary-rgb), 0.55);">
+                    <span class="temple-emblem" style="width: 22px; height: 22px; font-size: 0.75rem; background: var(--brand-secondary); color: #ffffff;">ॐ</span>
                     <span>{{ __('portal.public.welcome_badge') }}</span>
                 </div>
                 <h1 class="display-5 fw-bold text-white lh-sm mb-3">
@@ -19,7 +20,7 @@
                     {{ __('portal.public.hero_description') }}
                 </p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="{{ route('public.events.index') }}" class="btn btn-warning btn-lg fw-bold px-4 py-2 text-dark shadow-sm">
+                    <a href="{{ route('public.events.index') }}" class="btn btn-brand-secondary btn-lg fw-bold px-4 py-2 shadow-sm">
                         <i class="bi bi-calendar3 me-2"></i> {{ __('portal.public.view_all_events') }}
                     </a>
                     <a href="#templePillars" class="btn btn-outline-light btn-lg fw-semibold px-4 py-2">
@@ -29,10 +30,18 @@
             </div>
             <div class="col-lg-4 d-none d-lg-block text-center">
                 <div class="p-4 rounded-4 bg-black bg-opacity-25 border border-white border-opacity-10 backdrop-blur">
-                    <div class="temple-emblem mx-auto mb-3 shadow-lg" style="width: 72px; height: 72px; font-size: 2.2rem; background: var(--temple-gold); color: #ffffff;">ॐ</div>
-                    <h5 class="text-white fw-bold mb-1">{{ __('common.app_name') }}</h5>
-                    <small class="text-warning text-opacity-90 d-block mb-3">{{ __('common.temple_motto') }}</small>
-                    <span class="badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-50 px-3 py-2 rounded-pill small">
+                    @if(!empty($appBranding->logo_url))
+                        <img src="{{ $appBranding->logo_url }}"
+                             alt="{{ $appBranding->software_name }}"
+                             class="mx-auto mb-3 rounded-circle object-fit-cover bg-white p-1 shadow-lg"
+                             style="width: 72px; height: 72px;">
+                    @else
+                        <div class="temple-emblem mx-auto mb-3 shadow-lg" style="width: 72px; height: 72px; font-size: 2.2rem; background: var(--brand-secondary); color: #ffffff;">ॐ</div>
+                    @endif
+                    <h5 class="text-white fw-bold mb-1">{{ $appBranding->software_name }}</h5>
+                    <small class="d-block mb-3" style="color: var(--brand-secondary);">{{ $appBranding->software_subtitle }}</small>
+                    <span class="badge px-3 py-2 rounded-pill small"
+                          style="background: rgba(var(--brand-secondary-rgb), 0.22); color: #ffffff; border: 1px solid rgba(var(--brand-secondary-rgb), 0.55);">
                         <i class="bi bi-shield-check me-1"></i> {{ __('portal.public.transparency_badge') }}
                     </span>
                 </div>
@@ -43,9 +52,9 @@
     <!-- Highlights / Value Pillars -->
     <div class="row g-4 mb-5" id="templePillars">
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 p-4 bg-white border-start border-4 border-danger">
+            <div class="card h-100 border-0 shadow-sm rounded-3 p-4 bg-white" style="border-left: 4px solid var(--brand-primary) !important;">
                 <div class="d-flex align-items-center gap-3 mb-2">
-                    <div class="rounded-circle p-2 bg-danger bg-opacity-10 text-danger">
+                    <div class="rounded-circle p-2" style="background: rgba(var(--brand-primary-rgb), 0.12); color: var(--brand-primary);">
                         <i class="bi bi-journal-check fs-4"></i>
                     </div>
                     <h5 class="fw-bold mb-0 text-dark">{{ __('portal.public.transparency_badge') }}</h5>
@@ -54,9 +63,9 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 p-4 bg-white border-start border-4 border-warning">
+            <div class="card h-100 border-0 shadow-sm rounded-3 p-4 bg-white" style="border-left: 4px solid var(--brand-secondary) !important;">
                 <div class="d-flex align-items-center gap-3 mb-2">
-                    <div class="rounded-circle p-2 bg-warning bg-opacity-10 text-warning">
+                    <div class="rounded-circle p-2" style="background: rgba(var(--brand-secondary-rgb), 0.14); color: var(--brand-secondary);">
                         <i class="bi bi-heart-pulse fs-4"></i>
                     </div>
                     <h5 class="fw-bold mb-0 text-dark">{{ __('portal.public.devotee_service_badge') }}</h5>
@@ -65,9 +74,9 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 p-4 bg-white border-start border-4 border-primary">
+            <div class="card h-100 border-0 shadow-sm rounded-3 p-4 bg-white" style="border-left: 4px solid var(--brand-primary) !important;">
                 <div class="d-flex align-items-center gap-3 mb-2">
-                    <div class="rounded-circle p-2 bg-primary bg-opacity-10 text-primary">
+                    <div class="rounded-circle p-2" style="background: rgba(var(--brand-primary-rgb), 0.12); color: var(--brand-primary);">
                         <i class="bi bi-translate fs-4"></i>
                     </div>
                     <h5 class="fw-bold mb-0 text-dark">{{ __('portal.public.bilingual_badge') }}</h5>
@@ -82,7 +91,7 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
             <div>
                 <h3 class="fw-bold text-dark mb-1">
-                    <i class="bi bi-stars text-warning me-2"></i>{{ __('portal.public.running_events') }}
+                    <i class="bi bi-stars me-2" style="color: var(--brand-secondary);"></i>{{ __('portal.public.running_events') }}
                 </h3>
                 <p class="text-muted small mb-0">{{ __('portal.public.status_active_note') }}</p>
             </div>
@@ -100,7 +109,8 @@
                             <div class="public-event-banner-wrapper">
                                 <img src="{{ $event->featured_image_url }}" alt="{{ $event->name }}" class="public-event-banner" loading="lazy">
                                 <div class="public-event-banner-badge">
-                                    <span class="badge bg-dark bg-opacity-75 text-warning border border-warning border-opacity-50 px-2 py-1 shadow-sm">
+                                    <span class="badge bg-dark bg-opacity-75 px-2 py-1 shadow-sm"
+                                          style="color: var(--brand-secondary); border: 1px solid rgba(var(--brand-secondary-rgb), 0.55);">
                                         {{ $event->event_year }}
                                     </span>
                                 </div>
@@ -128,7 +138,7 @@
                                         {{ $event->start_date?->format('d M Y') }} — {{ $event->end_date?->format('d M Y') }}
                                     </div>
                                     <div class="public-event-meta-item" title="{{ $event->venue ?: __('events.temple_premises') }}">
-                                        <i class="bi bi-geo-alt text-danger me-1"></i>
+                                        <i class="bi bi-geo-alt me-1" style="color: var(--brand-primary);"></i>
                                         {{ $event->venue ?: __('events.temple_premises') }}
                                     </div>
                                 </div>
@@ -181,7 +191,8 @@
                             <div class="public-event-banner-wrapper">
                                 <img src="{{ $event->featured_image_url }}" alt="{{ $event->name }}" class="public-event-banner" loading="lazy">
                                 <div class="public-event-banner-badge">
-                                    <span class="badge bg-dark bg-opacity-75 text-warning border border-warning border-opacity-50 px-2 py-1 shadow-sm">
+                                    <span class="badge bg-dark bg-opacity-75 px-2 py-1 shadow-sm"
+                                          style="color: var(--brand-secondary); border: 1px solid rgba(var(--brand-secondary-rgb), 0.55);">
                                         {{ $event->event_year }}
                                     </span>
                                 </div>
@@ -209,7 +220,7 @@
                                         {{ $event->start_date?->format('d M Y') }} — {{ $event->end_date?->format('d M Y') }}
                                     </div>
                                     <div class="public-event-meta-item" title="{{ $event->venue ?: __('events.temple_premises') }}">
-                                        <i class="bi bi-geo-alt text-danger me-1"></i>
+                                        <i class="bi bi-geo-alt me-1" style="color: var(--brand-primary);"></i>
                                         {{ $event->venue ?: __('events.temple_premises') }}
                                     </div>
                                 </div>
@@ -286,9 +297,16 @@
     @endif
 
     <!-- Section D: Call To Action -->
-    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-4 text-center bg-white border-top border-4 border-warning">
-        <div class="temple-emblem mx-auto mb-3" style="width: 50px; height: 50px; font-size: 1.6rem; background: var(--temple-gold); color: #ffffff;">ॐ</div>
-        <h3 class="fw-bold text-dark mb-2">{{ __('common.app_name') }}</h3>
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-4 text-center bg-white" style="border-top: 4px solid var(--brand-secondary) !important;">
+        @if(!empty($appBranding->logo_url))
+            <img src="{{ $appBranding->logo_url }}"
+                 alt="{{ $appBranding->software_name }}"
+                 class="mx-auto mb-3 rounded-circle object-fit-cover bg-white p-1 shadow-sm"
+                 style="width: 54px; height: 54px; border: 2px solid var(--brand-secondary);">
+        @else
+            <div class="temple-emblem mx-auto mb-3" style="width: 50px; height: 50px; font-size: 1.6rem; background: var(--brand-secondary); color: #ffffff;">ॐ</div>
+        @endif
+        <h3 class="fw-bold text-dark mb-2">{{ $appBranding->software_name }}</h3>
         <p class="text-muted mx-auto mb-4" style="max-width: 620px;">
             {{ __('portal.public.hero_description') }}
         </p>

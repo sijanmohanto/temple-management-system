@@ -12,6 +12,8 @@ class AuditLog extends Model
 
     protected $fillable = [
         'user_id',
+        'system_admin_id',
+        'actor_type',
         'action',
         'description',
         'model_type',
@@ -28,5 +30,10 @@ class AuditLog extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function systemAdmin(): BelongsTo
+    {
+        return $this->belongsTo(SystemAdmin::class, 'system_admin_id');
     }
 }

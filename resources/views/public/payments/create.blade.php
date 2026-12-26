@@ -29,7 +29,7 @@
     </nav>
 
     <!-- Header Banner -->
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="background: linear-gradient(135deg, #560e15 0%, #75141c 50%, #b45309 100%);">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="background: linear-gradient(135deg, var(--brand-primary-dark) 0%, var(--brand-primary) 52%, var(--brand-secondary) 100%);">
         <div class="card-body p-4 p-md-5 text-white">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
@@ -116,7 +116,7 @@
                     <div class="card border-0 shadow-sm rounded-4 mb-4">
                         <div class="card-header bg-white border-bottom py-3">
                             <h5 class="card-title fw-bold text-dark mb-0 d-flex align-items-center">
-                                <i class="bi bi-bullseye text-warning me-2"></i>
+                                <i class="bi bi-bullseye me-2" style="color: var(--brand-secondary);"></i>
                                 {{ __('portal.public.pledge_info_title') }}
                             </h5>
                         </div>
@@ -354,7 +354,7 @@
                 <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top: 85px;">
                     <div class="card-header bg-white border-bottom py-3">
                         <h5 class="card-title fw-bold text-dark mb-0 d-flex align-items-center">
-                            <i class="bi bi-building text-warning me-2"></i>
+                            <i class="bi bi-building me-2" style="color: var(--brand-secondary);"></i>
                             {{ __('portal.public.receiver_account_details') }}
                         </h5>
                     </div>

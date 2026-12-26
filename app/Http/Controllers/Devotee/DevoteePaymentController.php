@@ -18,6 +18,8 @@ class DevoteePaymentController extends Controller
      */
     public function index(Request $request): View|JsonResponse
     {
+        $this->authorizePortalPermission('view_devotee_payments');
+
         $person = auth()->user()->person;
 
         if ($request->ajax() || $request->wantsJson()) {
@@ -168,6 +170,8 @@ class DevoteePaymentController extends Controller
      */
     public function details(Request $request, string $paymentCode): JsonResponse
     {
+        $this->authorizePortalPermission('view_devotee_payments');
+
         $person = auth()->user()->person;
 
         $payment = CollectionPayment::with([

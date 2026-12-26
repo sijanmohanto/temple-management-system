@@ -7,7 +7,11 @@
     <div class="col-md-7 col-lg-5">
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
             <div class="card-header p-4 text-center text-white" style="background: linear-gradient(135deg, var(--temple-maroon), var(--temple-maroon-dark));">
-                <span class="temple-emblem mx-auto mb-2" style="width: 48px; height: 48px; font-size: 1.5rem;">ॐ</span>
+                @if(!empty($appBranding->logo_url))
+                    <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="mx-auto mb-2 rounded-circle object-fit-cover bg-white p-1 shadow-sm" style="width: 52px; height: 52px;">
+                @else
+                    <span class="temple-emblem mx-auto mb-2" style="width: 48px; height: 48px; font-size: 1.5rem;">ॐ</span>
+                @endif
                 <h4 class="fw-bold mb-1">{{ __('auth.login_title') }}</h4>
                 <p class="small text-light opacity-75 mb-0">{{ __('auth.login_subtitle') }}</p>
             </div>
@@ -74,8 +78,7 @@
                     <!-- Submit Button -->
                     <div class="d-grid mb-3">
                         <button type="submit"
-                                class="btn btn-lg temple-btn-maroon py-2 fw-bold rounded-3 shadow-sm text-white"
-                                style="background: linear-gradient(135deg, #75141c, #560e15) !important; border: 1px solid #560e15 !important; color: #ffffff !important; box-shadow: 0 4px 14px rgba(117, 20, 28, 0.35);">
+                                class="btn btn-lg temple-btn-maroon py-2 fw-bold rounded-3 shadow-sm text-white">
                             <i class="bi bi-box-arrow-in-right me-2"></i> {{ __('auth.sign_in_btn') }}
                         </button>
                     </div>

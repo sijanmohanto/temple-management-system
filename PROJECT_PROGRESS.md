@@ -1,9 +1,9 @@
 # Temple Management System — Project Progress & Phase Tracker
 
-## Current Status: Phase 7 (Sevak & Volunteer Management) — AUDITED, CORRECTED & REFINED
+## Current Status: System Admin Portal — IMPLEMENTED, INTEGRATED & VERIFIED
 
-**Current Local Date**: 2026-11-30  
-**Active Phase**: Phase 7 — Sevak & Volunteer Management (COMPLETED, AUDITED, ADVISORIES RESOLVED & UI REFINED)  
+**Current Local Date**: 2026-12-04  
+**Active Module**: **System Admin Portal** (`/2090` Auth, Single-Account Enforcement, Branding, Central & Portal Permissions, Portal & Feature Control) — COMPLETED & VERIFIED  
 **Phase 1 Status**: **Completed & Fully Tested** (22 tests, 43 assertions)  
 **Phase 2 Status**: **Completed & Fully Tested** (54 tests, 139 assertions)  
 **Phase 2.1 Status**: **Completed & Fully Tested** (67 tests, 232 assertions)  
@@ -11,9 +11,24 @@
 **Phase 4 Status**: **Completed, Corrected & Fully Tested** (101 tests, 513 assertions)  
 **Phase 5 Status**: **Completed & Fully Tested** (144 tests, 876 assertions total)  
 **Phase 6 Status**: **FINAL APPROVED — All Increments (1, 2, 3, 4 & 5) Completed, Audited & Fully Verified** (269 tests, 1,608 assertions total)  
-**Phase 7 Status**: **Completed, Audited, Corrected & Fully Verified** (36 tests, 105 assertions; Full suite: 625 tests passed, 1 risky legacy test, 3,478 assertions total)  
+**Phase 7 Status**: **Completed, Audited, Corrected & Fully Verified** (36 tests, 105 assertions)  
 **Public Portal Status**: **Admin Panel, Increments 1 to 8 Completed & Fully Tested** (35 Devotee tests, 128 assertions; 264 Public Portal tests, 1,450 assertions total)  
+**System Admin Portal Status**: **Completed, Integrated & Fully Verified** (19 tests, 204 assertions in `tests/Feature/SystemAdmin/`)  
 **Next Phase**: Phase 8 (Inventory, Asset Registry & Facility Management) — On Standby Awaiting Explicit User Approval
+
+---
+
+## System Admin Portal Deliverables & Verification Checklist
+
+| # | Task / Requirement | Status | Verification Detail |
+|---|---|---|---|
+| 1 | **Singleton System Admin Account & Guard Isolation** | Completed | Dedicated `system_admins` table with `UNIQUE` `singleton_key = 'SYSTEM_ADMIN_SINGLETON'`, model-level creation guard, isolated `system_admin` session guard & provider, `AuthenticateSystemAdmin` & `RedirectIfSystemAdminAuthenticated` middleware. Zero public registration routes. Provisioned/recovered securely via `php artisan system-admin:create` and `php artisan system-admin:recover`. |
+| 2 | **`/2090` Login & Forgot/Reset Password Workflow** | Completed | Rate-limited `/2090` sign-in with session regeneration, logout session invalidation, dedicated `system_admin_password_reset_tokens` table, non-enumerating Forgot Password responses, 30-minute expiring single-use hashed tokens, and `SystemAdminPasswordResetMail`. |
+| 3 | **Dedicated Control Center Layout & Real-Time Dashboard** | Completed | Executive Slate/Indigo `layouts/system_admin.blade.php` & `layouts/system_admin_guest.blade.php`, real-time DB metrics (Persons, Admin/Treasurer/Devotee/Committee accounts, Registered Permissions, Active Features), Portal Availability Summary cards, and System Admin audit feed. |
+| 4 | **Global Software Branding & Settings (`SoftwareSettingService`)** | Completed | Manage Software Name, Subtitle, Primary Color, Secondary Color, Logo, and Favicon (`branding/logos`, `branding/favicons`) with live preview, MIME/hex validation, transaction-safe replacement + old file deletion, `Cache::rememberForever` caching, and dynamic rendering across `app`, `public`, `guest`, and `system_admin` layouts. |
+| 5 | **Central & Portal-Wise Permission Management (`PortalPermissionService`)** | Completed | Register new unique snake_case permissions (`is_active` toggle supported) with DataTables listing (no `#` column), and independently toggle registered permissions across Admin (`temple_admin`/`super_admin`), Treasurer (`treasurer`), Devotee (`devotee`), and Committee (`committee_member`) portals via AJAX switches with Toastr and error rollback. |
+| 6 | **Portal & Feature Control (`PortalFeatureService` & `CheckPortalFeature`)** | Completed | Hierarchical `portal_features` & `portal_feature_settings` registry mapped to all portal menus/submenus/route patterns. Disabling a parent menu or child feature hides it in `sidebar.blade.php` & `layouts/public.blade.php` AND blocks direct URL and AJAX routes (`403`), while keeping permission checks enforced when re-enabled. |
+| 7 | **Backend Authorization & Audit Integration** | Completed | Integrated `User::hasPermission` (checking central `is_active` and respecting Admin portal assignments for `super_admin`), `CheckPermission`, `Gate::before`, `CheckPortalFeature`, Devotee/Dashboard controllers, FormRequests, and `AuditLogger` (`system_admin_id`, `actor_type`) with EN/BN localization parity (`lang/en/system_admin.php`, `lang/bn/system_admin.php`). |
 
 ---
 

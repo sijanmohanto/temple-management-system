@@ -26,6 +26,8 @@ class DashboardController extends Controller
             return redirect()->route('devotee.dashboard');
         }
 
+        $this->authorizePortalPermission('view_admin_dashboard');
+
         $stats = [
             'total_users' => User::count(),
             'active_users' => User::where('status', 'active')->count(),

@@ -10,16 +10,20 @@
         <div class="card-body p-4 position-relative">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="avatar-circle rounded-circle bg-white text-dark d-flex align-items-center justify-content-center fw-bold shadow-sm"
-                         style="width: 64px; height: 64px; font-size: 1.5rem; background-color: var(--temple-saffron-light) !important; color: var(--temple-maroon) !important;">
-                        ॐ
-                    </div>
+                    @if(!empty($appBranding->logo_url))
+                        <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover bg-white p-1 shadow-sm" style="width: 64px; height: 64px;">
+                    @else
+                        <div class="avatar-circle rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm"
+                             style="width: 64px; height: 64px; font-size: 1.5rem; background-color: rgba(var(--brand-secondary-rgb), 0.22) !important; color: #ffffff !important; border: 2px solid var(--brand-secondary);">
+                            ॐ
+                        </div>
+                    @endif
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
                             <span class="badge bg-light text-dark font-monospace">{{ $person->person_code }}</span>
                             <span class="badge bg-success bg-opacity-75"><i class="bi bi-shield-check me-1"></i> {{ __('devotee.devotee_member') }}</span>
                             @if($person->gotra)
-                                <span class="badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-50">
+                                <span class="badge" style="background: rgba(var(--brand-secondary-rgb), 0.22); color: var(--brand-secondary); border: 1px solid rgba(var(--brand-secondary-rgb), 0.45);">
                                     <i class="bi bi-flower1 me-1"></i> {{ $person->gotra }}
                                 </span>
                             @endif
@@ -122,7 +126,7 @@
     <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
             <h5 class="card-title mb-0 fw-bold text-dark">
-                <i class="bi bi-calendar4-event text-danger me-2"></i> {{ __('devotee.running_events_title') }}
+                <i class="bi bi-calendar4-event text-primary me-2"></i> {{ __('devotee.running_events_title') }}
             </h5>
             <span class="badge bg-success bg-opacity-10 text-success px-2 py-1">
                 {{ $runningEventCards->count() }} {{ __('devotee.active_events_count') }}

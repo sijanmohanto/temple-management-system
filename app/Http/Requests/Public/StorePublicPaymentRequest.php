@@ -17,7 +17,12 @@ class StorePublicPaymentRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check() && (bool) auth()->user()->person;
+        $user = auth()->user();
+        if (! $user || ! $user->person) {
+            return false;
+        }
+
+        return $user->roles->isEmpty() || $user->hasPermission('submit_public_payment');
     }
 
     /**

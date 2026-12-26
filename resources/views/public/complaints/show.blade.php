@@ -31,7 +31,7 @@
     @endif
 
     <!-- Header Card -->
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="background: linear-gradient(135deg, #4a154b 0%, #611f69 50%, #0d6efd 100%);">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="background: linear-gradient(135deg, var(--brand-primary-dark) 0%, var(--brand-primary) 52%, var(--brand-secondary) 100%);">
         <div class="card-body p-4 p-md-5 text-white">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>

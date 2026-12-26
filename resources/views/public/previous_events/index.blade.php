@@ -1,6 +1,6 @@
 @extends(auth()->check() ? 'layouts.app' : 'layouts.public')
 
-@section('title', __('portal.public.archive_title') . ' — ' . __('common.app_name'))
+@section('title', __('portal.public.archive_title') . ' — ' . $appBranding->software_name)
 
 @section('content')
 <div class="py-2">
@@ -24,7 +24,7 @@
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
                 <div>
                     <h2 class="fw-bold text-dark mb-1">
-                        <i class="bi bi-journal-text text-warning me-2"></i>{{ __('portal.public.archive_title') }}
+                        <i class="bi bi-journal-text me-2" style="color: var(--brand-secondary);"></i>{{ __('portal.public.archive_title') }}
                     </h2>
                     <p class="text-muted small mb-0">{{ __('portal.public.archive_subtitle') }}</p>
                 </div>
@@ -111,7 +111,8 @@
                         <div class="public-event-banner-wrapper">
                             <img src="{{ $event->featured_image_url }}" alt="{{ $event->name }}" class="public-event-banner" loading="lazy">
                             <div class="public-event-banner-badge">
-                                <span class="badge bg-dark bg-opacity-75 text-warning border border-warning border-opacity-50 px-2 py-1 shadow-sm">
+                                <span class="badge bg-dark bg-opacity-75 px-2 py-1 shadow-sm"
+                                      style="color: var(--brand-secondary); border: 1px solid rgba(var(--brand-secondary-rgb), 0.55);">
                                     {{ $event->event_year }}
                                 </span>
                             </div>
@@ -161,7 +162,7 @@
                                     {{ $event->start_date?->format('d M Y') }} — {{ $event->end_date?->format('d M Y') }}
                                 </div>
                                 <div class="public-event-meta-item" title="{{ $event->venue ?: __('events.temple_premises') }}">
-                                    <i class="bi bi-geo-alt text-danger me-1"></i>
+                                    <i class="bi bi-geo-alt me-1" style="color: var(--brand-primary);"></i>
                                     {{ $event->venue ?: __('events.temple_premises') }}
                                 </div>
                             </div>
