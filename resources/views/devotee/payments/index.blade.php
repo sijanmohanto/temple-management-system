@@ -5,17 +5,17 @@
 @section('content')
 <div class="container-fluid px-0">
     <!-- Header Card -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-4">
-            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="card border-0 shadow-sm rounded-4 mb-3 mb-md-4">
+        <div class="card-body p-3 p-md-4">
+            <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2 gap-md-3">
                 <div>
-                    <h3 class="fw-bold mb-1 text-dark">
+                    <h3 class="h4 h-md-3 fw-bold mb-1 text-dark">
                         <i class="bi bi-wallet2 text-primary me-2"></i> {{ __('devotee.my_payments_title') }}
                     </h3>
                     <p class="text-muted small mb-0">{{ __('devotee.my_payments_subtitle') }}</p>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('devotee.dashboard') }}" class="btn btn-outline-secondary rounded-pill px-3">
+                    <a href="{{ route('devotee.dashboard') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
                         <i class="bi bi-speedometer2 me-1"></i> {{ __('devotee.back_to_dashboard') }}
                     </a>
                 </div>
@@ -24,13 +24,13 @@
     </div>
 
     <!-- Filter Card -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card border-0 shadow-sm rounded-4 mb-3 mb-md-4">
         <div class="card-body p-3 p-md-4">
-            <form id="paymentFilterForm" class="row g-3 align-items-end">
+            <form id="paymentFilterForm" class="row g-2 g-md-3 align-items-end">
                 <!-- Event Filter -->
-                <div class="col-md-3">
-                    <label for="filterEvent" class="form-label small fw-semibold text-secondary">{{ __('events.event') }}</label>
-                    <select id="filterEvent" name="event_id" class="form-select select2-basic">
+                <div class="col-12 col-md-3">
+                    <label for="filterEvent" class="form-label small fw-semibold text-secondary mb-1">{{ __('events.event') }}</label>
+                    <select id="filterEvent" name="event_id" class="form-select form-select-sm select2-basic">
                         <option value="">{{ __('events.all_events') }}</option>
                         @foreach($events as $event)
                             <option value="{{ $event->id }}">{{ $event->name }} ({{ $event->event_year }})</option>
@@ -39,9 +39,9 @@
                 </div>
 
                 <!-- Status Filter -->
-                <div class="col-md-2">
-                    <label for="filterStatus" class="form-label small fw-semibold text-secondary">{{ __('common.status') }}</label>
-                    <select id="filterStatus" name="status" class="form-select">
+                <div class="col-6 col-md-2">
+                    <label for="filterStatus" class="form-label small fw-semibold text-secondary mb-1">{{ __('common.status') }}</label>
+                    <select id="filterStatus" name="status" class="form-select form-select-sm">
                         <option value="all">{{ __('common.all') }}</option>
                         <option value="verified">{{ __('common.status_verified') }}</option>
                         <option value="pending">{{ __('common.status_pending') }}</option>
@@ -51,9 +51,9 @@
                 </div>
 
                 <!-- Payment Method Filter -->
-                <div class="col-md-2">
-                    <label for="filterMethod" class="form-label small fw-semibold text-secondary">{{ __('donations.payment_method_short') }}</label>
-                    <select id="filterMethod" name="payment_method" class="form-select">
+                <div class="col-6 col-md-2">
+                    <label for="filterMethod" class="form-label small fw-semibold text-secondary mb-1">{{ __('donations.payment_method_short') }}</label>
+                    <select id="filterMethod" name="payment_method" class="form-select form-select-sm">
                         <option value="all">{{ __('common.all') }}</option>
                         <option value="bkash">bKash</option>
                         <option value="nagad">Nagad</option>
@@ -64,19 +64,20 @@
                 </div>
 
                 <!-- Date Range Filters -->
-                <div class="col-md-2">
-                    <label for="filterDateFrom" class="form-label small fw-semibold text-secondary">{{ __('common.date_from') }}</label>
-                    <input type="date" id="filterDateFrom" name="date_from" class="form-control" title="{{ __('common.date_from') }}">
+                <div class="col-6 col-md-2">
+                    <label for="filterDateFrom" class="form-label small fw-semibold text-secondary mb-1">{{ __('common.date_from') }}</label>
+                    <input type="date" id="filterDateFrom" name="date_from" class="form-control form-control-sm" title="{{ __('common.date_from') }}">
                 </div>
-                <div class="col-md-2">
-                    <label for="filterDateTo" class="form-label small fw-semibold text-secondary">{{ __('common.date_to') }}</label>
-                    <input type="date" id="filterDateTo" name="date_to" class="form-control" title="{{ __('common.date_to') }}">
+                <div class="col-6 col-md-2">
+                    <label for="filterDateTo" class="form-label small fw-semibold text-secondary mb-1">{{ __('common.date_to') }}</label>
+                    <input type="date" id="filterDateTo" name="date_to" class="form-control form-control-sm" title="{{ __('common.date_to') }}">
                 </div>
 
                 <!-- Filter Actions -->
-                <div class="col-md-1">
-                    <button type="button" id="resetFiltersBtn" class="btn btn-outline-secondary w-100" title="{{ __('common.reset') }}">
+                <div class="col-12 col-md-1">
+                    <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-outline-secondary w-100 rounded-pill" title="{{ __('common.reset') }}">
                         <i class="bi bi-arrow-counterclockwise"></i>
+                        <span class="d-md-none ms-1">{{ __('common.reset') }}</span>
                     </button>
                 </div>
             </form>
@@ -85,7 +86,7 @@
 
     <!-- Payments DataTable Card -->
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-        <div class="card-body p-3 p-md-4">
+        <div class="card-body p-2 p-sm-3 p-md-4">
             <div class="table-responsive">
                 <table id="devoteePaymentsTable" class="table table-hover align-middle mb-0 w-100">
                     <thead class="table-light">
@@ -109,14 +110,14 @@
 </div>
 
 <!-- Offcanvas for Payment Details -->
-<div class="offcanvas offcanvas-end shadow" tabindex="-1" id="paymentDetailsOffcanvas" aria-labelledby="offcanvasLabel" style="width: 480px;">
-    <div class="offcanvas-header bg-light border-bottom">
-        <h5 class="offcanvas-title fw-bold text-dark" id="offcanvasLabel">
+<div class="offcanvas offcanvas-end shadow" tabindex="-1" id="paymentDetailsOffcanvas" aria-labelledby="offcanvasLabel" style="width: min(480px, 100vw);">
+    <div class="offcanvas-header bg-light border-bottom py-3">
+        <h5 class="offcanvas-title fw-bold text-dark fs-6 fs-sm-5" id="offcanvasLabel">
             <i class="bi bi-wallet2 text-primary me-2"></i> {{ __('devotee.payment_details_title') }}
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body p-4" id="paymentDetailsBody">
+    <div class="offcanvas-body p-3 p-sm-4" id="paymentDetailsBody">
         <div class="text-center py-5">
             <div class="spinner-border text-danger" role="status">
                 <span class="visually-hidden">Loading...</span>

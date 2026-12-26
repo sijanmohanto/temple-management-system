@@ -21,22 +21,44 @@
     <link rel="stylesheet" href="{{ asset('assets/css/temple-theme.css') }}">
     @include('partials.branding-styles')
 
+    <style>
+        .guest-silk-navbar {
+            background: linear-gradient(90deg, rgba(255, 250, 244, 0.94) 0%, rgba(255, 246, 235, 0.96) 50%, rgba(255, 250, 244, 0.94) 100%) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(var(--brand-secondary-rgb), 0.25) !important;
+            box-shadow: 0 10px 28px -10px rgba(var(--brand-primary-rgb), 0.18) !important;
+            z-index: 1020;
+        }
+        .guest-navbar-brand {
+            min-width: 0;
+            max-width: calc(100% - 110px);
+        }
+        .guest-brand-title {
+            font-size: clamp(0.92rem, 3.6vw, 1.15rem);
+        }
+        @media (max-width: 575.98px) {
+            .guest-navbar-brand {
+                max-width: calc(100% - 96px);
+            }
+        }
+    </style>
+
     @stack('styles')
 </head>
 <body class="d-flex flex-column min-vh-100 bg-light">
     <!-- Top Bar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-2">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="{{ route('home') }}">
+    <nav class="navbar navbar-expand-lg navbar-light guest-silk-navbar py-2 sticky-top">
+        <div class="container flex-nowrap">
+            <a class="navbar-brand guest-navbar-brand d-flex align-items-center gap-2 fw-bold text-dark text-decoration-none me-2" href="{{ route('home') }}">
                 @if(!empty($appBranding->logo_url))
-                    <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover" style="width: 34px; height: 34px;">
+                    <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover shadow-sm flex-shrink-0" style="width: 34px; height: 34px;">
                 @else
-                    <span class="temple-emblem">ॐ</span>
+                    <span class="temple-emblem flex-shrink-0 shadow-sm" style="width: 34px; height: 34px; font-size: 1.05rem;">ॐ</span>
                 @endif
-                <span>{{ $appBranding->software_name }}</span>
+                <span class="guest-brand-title text-truncate">{{ $appBranding->software_name }}</span>
             </a>
 
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2 gap-sm-3 flex-shrink-0 ms-auto">
                 <!-- Language Switcher -->
                 <div class="d-flex align-items-center bg-light rounded-pill p-1 border">
                     <a href="{{ route('lang.switch', 'en') }}"
@@ -55,7 +77,7 @@
                     @include('partials.header-profile-dropdown')
                 @else
                     @if(!request()->routeIs('login'))
-                        <a href="{{ route('login') }}" class="btn btn-sm temple-btn-maroon">
+                        <a href="{{ route('login') }}" class="btn btn-sm temple-btn-maroon rounded-pill px-3">
                             <i class="bi bi-box-arrow-in-right me-1"></i> {{ __('nav.login') }}
                         </a>
                     @endif
@@ -65,7 +87,7 @@
     </nav>
 
     <!-- Content -->
-    <main class="flex-grow-1 py-4">
+    <main class="flex-grow-1 d-flex align-items-center py-3 py-md-4 position-relative" style="z-index: 1;">
         <div class="container">
             @include('partials.alerts')
             @yield('content')
