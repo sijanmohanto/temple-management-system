@@ -2,24 +2,119 @@
 
 @section('title', __('devotee.dashboard_title'))
 
+@push('styles')
+<style>
+    .devotee-hero-banner {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 86% 24%, rgba(var(--brand-secondary-rgb), 0.28) 0%, transparent 48%),
+            linear-gradient(135deg, var(--brand-primary-dark) 0%, var(--brand-primary) 62%, #3c090e 100%);
+        border: 1px solid rgba(var(--brand-secondary-rgb), 0.38) !important;
+        box-shadow: 0 18px 42px -12px rgba(var(--brand-primary-rgb), 0.36) !important;
+    }
+
+    .devotee-hero-toran {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 24px;
+        opacity: 0.88;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .devotee-hero-mandala {
+        position: absolute;
+        right: -45px;
+        top: -40px;
+        width: 210px;
+        height: 210px;
+        color: #ffffff;
+        opacity: 0.09;
+        pointer-events: none;
+    }
+
+    .devotee-avatar-box {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 0;
+    }
+
+    .devotee-kpi-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+    }
+
+    .devotee-kpi-value {
+        font-size: clamp(1rem, 3.6vw, 1.35rem);
+    }
+
+    .devotee-kpi-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .devotee-kpi-card:hover {
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 575.98px) {
+        .devotee-hero-banner .card-body {
+            padding: 1.85rem 1rem 1.15rem !important;
+        }
+        .devotee-avatar-box {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem !important;
+        }
+        .devotee-hero-name {
+            font-size: 1.2rem !important;
+        }
+        .devotee-hero-actions .btn {
+            font-size: 0.8rem !important;
+            padding: 0.4rem 0.9rem !important;
+            white-space: nowrap;
+        }
+        .devotee-kpi-icon {
+            width: 38px;
+            height: 38px;
+            font-size: 1.05rem;
+        }
+        .devotee-kpi-label {
+            font-size: 0.72rem !important;
+            line-height: 1.2;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container-fluid px-0">
     <!-- Welcome Header Banner -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4 text-white overflow-hidden"
-         style="background: linear-gradient(135deg, var(--temple-maroon), var(--temple-maroon-dark));">
-        <div class="card-body p-4 position-relative">
-            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-                <div class="d-flex align-items-center gap-3">
+    <div class="card devotee-hero-banner border-0 shadow-sm rounded-4 mb-3 mb-md-4 text-white overflow-hidden">
+        <div class="devotee-hero-toran">
+            @include('partials.sacred-motif', ['symbol' => 'toran', 'class' => 'w-100 h-100'])
+        </div>
+        <div class="devotee-hero-mandala">
+            @include('partials.sacred-motif', ['symbol' => 'om-mandala', 'class' => 'w-100 h-100'])
+        </div>
+
+        <div class="card-body p-4 pt-4 position-relative" style="z-index: 2;">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+                <div class="d-flex align-items-start align-items-sm-center gap-3 min-w-0">
                     @if(!empty($appBranding->logo_url))
-                        <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover bg-white p-1 shadow-sm" style="width: 64px; height: 64px;">
+                        <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover bg-white p-1 shadow-sm devotee-avatar-box">
                     @else
-                        <div class="avatar-circle rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm"
-                             style="width: 64px; height: 64px; font-size: 1.5rem; background-color: rgba(var(--brand-secondary-rgb), 0.22) !important; color: #ffffff !important; border: 2px solid var(--brand-secondary);">
+                        <div class="avatar-circle rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm devotee-avatar-box"
+                             style="font-size: 1.5rem; background-color: rgba(var(--brand-secondary-rgb), 0.22) !important; color: #ffffff !important; border: 2px solid var(--brand-secondary);">
                             ॐ
                         </div>
                     @endif
-                    <div>
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div class="min-w-0 flex-grow-1">
+                        <div class="d-flex align-items-center gap-1 gap-sm-2 flex-wrap mb-1">
                             <span class="badge bg-light text-dark font-monospace">{{ $person->person_code }}</span>
                             <span class="badge bg-success bg-opacity-75"><i class="bi bi-shield-check me-1"></i> {{ __('devotee.devotee_member') }}</span>
                             @if($person->gotra)
@@ -28,22 +123,23 @@
                                 </span>
                             @endif
                         </div>
-                        <h2 class="h3 fw-bold mb-0 text-white mt-1">
+                        <h2 class="h3 fw-bold mb-1 text-white devotee-hero-name text-break">
                             {{ $person->name_en }}
                             @if($person->name_bn)
-                                <span class="fs-5 fw-normal opacity-75">({{ $person->name_bn }})</span>
+                                <span class="fs-6 fs-sm-5 fw-normal opacity-75">({{ $person->name_bn }})</span>
                             @endif
                         </h2>
-                        <small class="text-light opacity-75">
-                            <i class="bi bi-telephone me-1"></i> {{ $person->phone ?? '—' }}
+                        <div class="d-flex flex-wrap align-items-center gap-2 small text-light opacity-75">
+                            <span><i class="bi bi-telephone me-1"></i>{{ $person->phone ?? '—' }}</span>
                             @if($person->email)
-                                <span class="mx-2">&bull;</span> <i class="bi bi-envelope me-1"></i> {{ $person->email }}
+                                <span class="d-none d-sm-inline">&bull;</span>
+                                <span class="text-break"><i class="bi bi-envelope me-1"></i>{{ $person->email }}</span>
                             @endif
-                        </small>
+                        </div>
                     </div>
                 </div>
 
-                <div class="d-flex align-items-center gap-2">
+                <div class="devotee-hero-actions d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
                     <a href="{{ route('devotee.payments.index') }}" class="btn btn-light rounded-pill px-3 fw-semibold">
                         <i class="bi bi-wallet2 me-1"></i> {{ __('devotee.my_payments') }}
                     </a>
@@ -55,67 +151,63 @@
         </div>
     </div>
 
-    <!-- 1. Four Financial Summary Cards -->
-    <div class="row g-3 mb-4">
+    <!-- 1. Four Financial Summary Cards (2x2 Compact Grid on Mobile, 4-Col on Desktop) -->
+    <div class="row g-2 g-sm-3 mb-3 mb-md-4">
         <!-- Total Pledged -->
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary"
-                         style="width: 52px; height: 52px; font-size: 1.5rem;">
+        <div class="col-6 col-xl-3">
+            <div class="card devotee-kpi-card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-2 p-sm-3 d-flex align-items-center gap-2 gap-sm-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary devotee-kpi-icon">
                         <i class="bi bi-journal-check"></i>
                     </div>
-                    <div>
-                        <span class="text-muted small fw-semibold d-block">{{ __('devotee.total_pledged') }}</span>
-                        <h4 class="fw-bold mb-0 text-dark">৳{{ number_format($totalPledged, 2) }}</h4>
+                    <div class="min-w-0">
+                        <span class="text-muted small fw-semibold d-block devotee-kpi-label text-truncate">{{ __('devotee.total_pledged') }}</span>
+                        <h4 class="fw-bold mb-0 text-dark devotee-kpi-value">৳{{ number_format($totalPledged, 2) }}</h4>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Total Verified Paid -->
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success"
-                         style="width: 52px; height: 52px; font-size: 1.5rem;">
+        <div class="col-6 col-xl-3">
+            <div class="card devotee-kpi-card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-2 p-sm-3 d-flex align-items-center gap-2 gap-sm-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success devotee-kpi-icon">
                         <i class="bi bi-check-circle"></i>
                     </div>
-                    <div>
-                        <span class="text-muted small fw-semibold d-block">{{ __('devotee.total_paid') }}</span>
-                        <h4 class="fw-bold mb-0 text-success">৳{{ number_format($totalPaid, 2) }}</h4>
+                    <div class="min-w-0">
+                        <span class="text-muted small fw-semibold d-block devotee-kpi-label text-truncate">{{ __('devotee.total_paid') }}</span>
+                        <h4 class="fw-bold mb-0 text-success devotee-kpi-value">৳{{ number_format($totalPaid, 2) }}</h4>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Remaining Due -->
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger"
-                         style="width: 52px; height: 52px; font-size: 1.5rem;">
+        <div class="col-6 col-xl-3">
+            <div class="card devotee-kpi-card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-2 p-sm-3 d-flex align-items-center gap-2 gap-sm-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger devotee-kpi-icon">
                         <i class="bi bi-hourglass-split"></i>
                     </div>
-                    <div>
-                        <span class="text-muted small fw-semibold d-block">{{ __('devotee.total_due') }}</span>
-                        <h4 class="fw-bold mb-0 text-danger">৳{{ number_format($totalDue, 2) }}</h4>
+                    <div class="min-w-0">
+                        <span class="text-muted small fw-semibold d-block devotee-kpi-label text-truncate">{{ __('devotee.total_due') }}</span>
+                        <h4 class="fw-bold mb-0 text-danger devotee-kpi-value">৳{{ number_format($totalDue, 2) }}</h4>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Pending Payments -->
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning"
-                         style="width: 52px; height: 52px; font-size: 1.5rem;">
+        <div class="col-6 col-xl-3">
+            <div class="card devotee-kpi-card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-2 p-sm-3 d-flex align-items-center gap-2 gap-sm-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning devotee-kpi-icon">
                         <i class="bi bi-clock-history"></i>
                     </div>
-                    <div>
-                        <span class="text-muted small fw-semibold d-block">{{ __('devotee.pending_payments') }}</span>
-                        <h4 class="fw-bold mb-0 text-warning">৳{{ number_format($pendingPayments, 2) }}</h4>
+                    <div class="min-w-0">
+                        <span class="text-muted small fw-semibold d-block devotee-kpi-label text-truncate">{{ __('devotee.pending_payments') }}</span>
+                        <h4 class="fw-bold mb-0 text-warning devotee-kpi-value">৳{{ number_format($pendingPayments, 2) }}</h4>
                     </div>
                 </div>
             </div>
@@ -123,28 +215,31 @@
     </div>
 
     <!-- 2. Eligible Running Events (Each Handled Independently) -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
-            <h5 class="card-title mb-0 fw-bold text-dark">
+    <div class="card border-0 shadow-sm rounded-4 mb-3 mb-md-4">
+        <div class="card-header bg-white border-bottom py-3 px-3 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <h5 class="card-title mb-0 fw-bold text-dark fs-6 fs-md-5">
                 <i class="bi bi-calendar4-event text-primary me-2"></i> {{ __('devotee.running_events_title') }}
             </h5>
-            <span class="badge bg-success bg-opacity-10 text-success px-2 py-1">
+            <span class="badge bg-success bg-opacity-10 text-success px-2 py-1 rounded-pill">
                 {{ $runningEventCards->count() }} {{ __('devotee.active_events_count') }}
             </span>
         </div>
-        <div class="card-body p-4">
+        <div class="card-body p-3 p-md-4">
             @if($runningEventCards->isEmpty())
-                <div class="text-center py-5">
-                    <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
-                    <p class="text-muted mt-2 mb-0">{{ __('devotee.no_running_events') }}</p>
+                <div class="text-center py-4 py-md-5">
+                    <div class="mx-auto mb-2 rounded-circle d-flex align-items-center justify-content-center"
+                         style="width: 64px; height: 64px; background: rgba(var(--brand-secondary-rgb), 0.16); border: 1px solid rgba(var(--brand-secondary-rgb), 0.42); padding: 11px;">
+                        @include('partials.sacred-motif', ['symbol' => 'kalash', 'class' => 'w-100 h-100'])
+                    </div>
+                    <p class="text-muted mt-2 mb-0 small">{{ __('devotee.no_running_events') }}</p>
                 </div>
             @else
-                <div class="row g-4">
+                <div class="row g-3 g-md-4">
                     @foreach($runningEventCards as $item)
                         @php
                             $event = $item['event'];
                         @endphp
-                        <div class="col-md-6 col-xl-4 d-flex">
+                        <div class="col-12 col-md-6 col-xl-4 d-flex">
                             <div class="card h-100 w-100 border rounded-4 shadow-sm overflow-hidden d-flex flex-column">
                                 <div style="height: 130px; overflow: hidden; position: relative; background: #1e1b18;">
                                     <img src="{{ $event->featured_image_url }}" alt="{{ $event->name }}" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
@@ -198,7 +293,7 @@
                                         @php
                                             $pct = min(100, round(($item['paid'] / $item['pledged']) * 100));
                                         @endphp
-                                        <div class="mb-3">
+                                        <div class="mb-2">
                                             <div class="d-flex justify-content-between small text-muted mb-1">
                                                 <span>{{ __('devotee.collection_progress') }}</span>
                                                 <span class="fw-semibold">{{ $pct }}%</span>
@@ -210,7 +305,7 @@
                                     @endif
                                 </div>
 
-                                <div class="card-footer bg-white border-top p-3 d-flex justify-content-between align-items-center">
+                                <div class="card-footer bg-white border-top p-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                                     <small class="text-muted">
                                         <i class="bi bi-calendar3 me-1"></i>
                                         {{ $event->start_date ? $event->start_date->format('d M') : '' }}
@@ -229,16 +324,18 @@
     </div>
 
     <!-- 3. Recent Payment Records -->
-    <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
-            <h5 class="card-title mb-0 fw-bold text-dark">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white border-bottom py-3 px-3 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <h5 class="card-title mb-0 fw-bold text-dark fs-6 fs-md-5">
                 <i class="bi bi-clock-history text-secondary me-2"></i> {{ __('devotee.recent_payments_title') }}
             </h5>
             <a href="{{ route('devotee.payments.index') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
                 {{ __('devotee.view_all_payments') }} <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
-        <div class="table-responsive">
+
+        <!-- Desktop / Tablet Table View -->
+        <div class="table-responsive d-none d-md-block">
             <table class="table align-middle mb-0">
                 <thead class="table-light">
                     <tr>
@@ -285,11 +382,11 @@
                             </td>
                             <td class="text-end">
                                 @if($payment->isVerified() && $payment->receipt && ! $payment->receipt->isVoided())
-                                    <a href="{{ route('public.payments.receipt', $payment->receipt->receipt_number) }}" target="_blank" class="btn btn-sm btn-outline-success" title="{{ __('portal.public.view_receipt') }}">
+                                    <a href="{{ route('public.payments.receipt', $payment->receipt->receipt_number) }}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-2" title="{{ __('portal.public.view_receipt') }}">
                                         <i class="bi bi-receipt"></i>
                                     </a>
                                 @endif
-                                <a href="{{ route('public.payments.show', $payment->payment_code) }}" class="btn btn-sm btn-outline-primary" title="{{ __('common.view') }}">
+                                <a href="{{ route('public.payments.show', $payment->payment_code) }}" class="btn btn-sm btn-outline-primary rounded-pill px-2" title="{{ __('common.view') }}">
                                     <i class="bi bi-eye"></i>
                                 </a>
                             </td>
@@ -303,6 +400,53 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+
+        <!-- Mobile Stacked Card List View (Zero Horizontal Scroll) -->
+        <div class="d-md-none divide-y">
+            @forelse($recentPayments as $payment)
+                <div class="p-3 border-bottom">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <div class="min-w-0">
+                            <div class="fw-bold text-dark text-truncate">{{ $payment->event?->name ?? '—' }}</div>
+                            <span class="badge bg-light text-dark border font-monospace mt-1" style="font-size: 0.72rem;">{{ $payment->payment_code }}</span>
+                        </div>
+                        <div class="text-end flex-shrink-0">
+                            <div class="fw-bold text-dark">৳{{ number_format((float) $payment->amount, 2) }}</div>
+                            @if($payment->isVerified())
+                                <span class="badge bg-success" style="font-size: 0.68rem;">{{ __('portal.public.status_verified') }}</span>
+                            @elseif($payment->isPending())
+                                <span class="badge bg-warning text-dark" style="font-size: 0.68rem;">{{ __('portal.public.status_pending') }}</span>
+                            @elseif($payment->isRejected())
+                                <span class="badge bg-danger" style="font-size: 0.68rem;">{{ __('portal.public.status_rejected') }}</span>
+                            @elseif($payment->isReversed())
+                                <span class="badge bg-dark" style="font-size: 0.68rem;">{{ __('portal.public.status_reversed') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 pt-2 border-top border-light">
+                        <div class="d-flex align-items-center gap-2 small text-muted">
+                            @include('partials.payment-method-badge', ['method' => $payment->payment_method])
+                            <span>{{ $payment->payment_date ? $payment->payment_date->format('d M Y') : '—' }}</span>
+                        </div>
+                        <div class="d-flex gap-1">
+                            @if($payment->isVerified() && $payment->receipt && ! $payment->receipt->isVoided())
+                                <a href="{{ route('public.payments.receipt', $payment->receipt->receipt_number) }}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-2 py-1" title="{{ __('portal.public.view_receipt') }}">
+                                    <i class="bi bi-receipt"></i>
+                                </a>
+                            @endif
+                            <a href="{{ route('public.payments.show', $payment->payment_code) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">
+                                <i class="bi bi-eye me-1"></i> {{ __('common.view') }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="p-4 text-center text-muted small">
+                    {{ __('devotee.no_payments_yet') }}
+                </div>
+            @endforelse
         </div>
     </div>
 </div>

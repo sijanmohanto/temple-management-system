@@ -5,17 +5,17 @@
 @section('content')
 <div class="container-fluid px-0">
     <!-- Header -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-4">
-            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="card border-0 shadow-sm rounded-4 mb-3 mb-md-4">
+        <div class="card-body p-3 p-md-4">
+            <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2 gap-md-3">
                 <div>
-                    <h3 class="fw-bold mb-1 text-dark">
+                    <h3 class="h4 h-md-3 fw-bold mb-1 text-dark">
                         <i class="bi bi-person-gear text-primary me-2"></i> {{ __('devotee.profile_settings_title') }}
                     </h3>
                     <p class="text-muted small mb-0">{{ __('devotee.profile_settings_subtitle') }}</p>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('devotee.dashboard') }}" class="btn btn-outline-secondary rounded-pill px-3">
+                    <a href="{{ route('devotee.dashboard') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
                         <i class="bi bi-speedometer2 me-1"></i> {{ __('devotee.back_to_dashboard') }}
                     </a>
                 </div>
@@ -25,11 +25,11 @@
 
     <!-- Alert if devotee does not have a registered email -->
     @if(! $hasRegisteredEmail)
-        <div class="alert alert-warning border-0 shadow-sm rounded-4 p-4 mb-4">
+        <div class="alert alert-warning border-0 shadow-sm rounded-4 p-3 p-md-4 mb-3 mb-md-4">
             <div class="d-flex align-items-start gap-3">
-                <i class="bi bi-exclamation-triangle-fill fs-2 text-warning"></i>
+                <i class="bi bi-exclamation-triangle-fill fs-3 text-warning flex-shrink-0"></i>
                 <div>
-                    <h5 class="alert-heading fw-bold mb-1">{{ __('devotee.no_registered_email_title') }}</h5>
+                    <h5 class="alert-heading fw-bold mb-1 fs-6">{{ __('devotee.no_registered_email_title') }}</h5>
                     <p class="mb-0 text-muted small">
                         {{ __('devotee.no_registered_email_notice') }}
                     </p>
@@ -38,23 +38,23 @@
         </div>
     @endif
 
-    <div class="row g-4">
+    <div class="row g-3 g-md-4">
         <!-- Left: Profile Details Form -->
         <div class="col-lg-7">
-            <div class="card border-0 shadow-sm rounded-4 mb-4">
-                <div class="card-header bg-white border-bottom py-3 px-4">
-                    <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
+            <div class="card border-0 shadow-sm rounded-4 mb-3 mb-lg-4">
+                <div class="card-header bg-white border-bottom py-3 px-3 px-md-4">
+                    <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center fs-6 fs-md-5">
                         <i class="bi bi-person-vcard text-primary me-2"></i> {{ __('devotee.personal_details') }}
                     </h5>
                 </div>
-                <div class="card-body p-4">
+                <div class="card-body p-3 p-md-4">
                     <!-- Read-Only Identity Fields (Admin-Managed) -->
-                    <div class="row g-3 mb-4 pb-3 border-bottom">
-                        <div class="col-md-4">
+                    <div class="row g-2 g-md-3 mb-3 mb-md-4 pb-3 border-bottom">
+                        <div class="col-12 col-sm-4">
                             <label class="form-label small fw-semibold text-muted">{{ __('people.person_code') }}</label>
                             <input type="text" class="form-control bg-light" value="{{ $person->person_code }}" readonly>
                         </div>
-                        <div class="col-md-8">
+                        <div class="col-12 col-sm-8">
                             <label class="form-label small fw-semibold text-muted">
                                 {{ __('people.name_en') }} / {{ __('people.name_bn') }}
                                 <span class="badge bg-secondary bg-opacity-10 text-secondary ms-1" style="font-size: 0.68rem;">{{ __('devotee.admin_managed') }}</span>
@@ -123,7 +123,7 @@
 
                         @if($hasRegisteredEmail)
                             <div class="pt-2">
-                                <button type="button" class="btn temple-btn-maroon px-4 py-2 rounded-pill fw-semibold shadow-sm text-white" id="btnInitiateProfileSave">
+                                <button type="button" class="btn temple-btn-maroon w-100 w-sm-auto px-4 py-2 rounded-pill fw-semibold shadow-sm text-white" id="btnInitiateProfileSave">
                                     <i class="bi bi-check-circle-fill me-1"></i> {{ __('devotee.save_profile_changes') }}
                                 </button>
                             </div>
@@ -135,13 +135,13 @@
 
         <!-- Right: Change Password Card -->
         <div class="col-lg-5">
-            <div class="card border-0 shadow-sm rounded-4 mb-4">
-                <div class="card-header bg-white border-bottom py-3 px-4">
-                    <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
+            <div class="card border-0 shadow-sm rounded-4 mb-3 mb-lg-4">
+                <div class="card-header bg-white border-bottom py-3 px-3 px-md-4">
+                    <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center fs-6 fs-md-5">
                         <i class="bi bi-shield-lock text-primary me-2"></i> {{ __('devotee.change_password_title') }}
                     </h5>
                 </div>
-                <div class="card-body p-4">
+                <div class="card-body p-3 p-md-4">
                     @if(! $hasRegisteredEmail)
                         <div class="alert alert-secondary text-center py-4 mb-0">
                             <i class="bi bi-lock-fill text-muted fs-3"></i>
@@ -196,15 +196,15 @@
 <div class="modal fade" id="otpVerificationModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
-            <div class="modal-header border-bottom py-3 px-4">
-                <h5 class="modal-title fw-bold text-dark d-flex align-items-center" id="otpModalLabel">
+            <div class="modal-header border-bottom py-3 px-3 px-sm-4">
+                <h5 class="modal-title fw-bold text-dark d-flex align-items-center fs-6 fs-sm-5" id="otpModalLabel">
                     <i class="bi bi-shield-lock-fill text-primary me-2"></i>
                     {{ __('devotee.otp_modal_title') }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="otpModalCloseBtn"></button>
             </div>
             
-            <div class="modal-body p-4 text-center">
+            <div class="modal-body p-3 p-sm-4 text-center">
                 <!-- State 1: Sending OTP in Progress -->
                 <div id="otpSendingState" class="py-4">
                     <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
@@ -235,7 +235,7 @@
                         </label>
                         <input type="text" id="modalOtpInput" class="form-control font-monospace text-center mx-auto"
                                maxlength="6" placeholder="{{ __('devotee.otp_code_placeholder') }}" autocomplete="one-time-code"
-                               style="max-width: 250px; letter-spacing: 8px; font-size: 1.6rem; font-weight: bold; border-width: 2px;">
+                               style="max-width: min(250px, 100%); letter-spacing: 6px; font-size: clamp(1.25rem, 5vw, 1.6rem); font-weight: bold; border-width: 2px;">
                         <div class="invalid-feedback text-center mt-2 d-none" id="modalOtpError"></div>
                     </div>
 

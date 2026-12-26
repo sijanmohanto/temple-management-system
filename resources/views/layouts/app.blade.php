@@ -27,9 +27,111 @@
     <link rel="stylesheet" href="{{ asset('assets/css/temple-theme.css') }}?v={{ file_exists(public_path('assets/css/temple-theme.css')) ? filemtime(public_path('assets/css/temple-theme.css')) : '1.0' }}">
     @include('partials.branding-styles')
 
+    @php
+        $appUser = Auth::user();
+        $isDevoteePortalView = request()->routeIs('devotee.*')
+            || ($appUser && $appUser->hasRole('devotee') && !$appUser->hasAnyRole(['super_admin', 'temple_admin', 'treasurer']));
+    @endphp
+
+    @if($isDevoteePortalView)
+        @include('partials.sacred-ambient-backdrop-styles')
+        <style>
+            /* Devotee Portal — Frosted Sacred Canvas & 100% Mobile-First Shell */
+            body.devotee-portal-theme .app-wrapper,
+            body.devotee-portal-theme .app-main,
+            body.devotee-portal-theme .app-content {
+                background: transparent !important;
+            }
+            body.devotee-portal-theme .app-content {
+                position: relative;
+                z-index: 1;
+            }
+            body.devotee-portal-theme .app-navbar {
+                background: linear-gradient(90deg, rgba(255, 250, 244, 0.94) 0%, rgba(255, 246, 235, 0.96) 50%, rgba(255, 250, 244, 0.94) 100%) !important;
+                backdrop-filter: blur(12px);
+                border-bottom: 1.5px solid rgba(var(--brand-secondary-rgb), 0.28) !important;
+                box-shadow: 0 8px 24px -10px rgba(var(--brand-primary-rgb), 0.16) !important;
+            }
+            body.devotee-portal-theme .app-footer {
+                background: rgba(255, 250, 244, 0.88) !important;
+                backdrop-filter: blur(8px);
+                border-top: 1px solid rgba(var(--brand-secondary-rgb), 0.26);
+                position: relative;
+                z-index: 2;
+            }
+            body.devotee-portal-theme .card:not(.devotee-hero-banner):not(.public-hero) {
+                background: rgba(255, 255, 255, 0.74) !important;
+                backdrop-filter: blur(14px);
+                border: 1px solid rgba(var(--brand-primary-rgb), 0.08) !important;
+                box-shadow: 0 8px 26px -8px rgba(var(--brand-primary-rgb), 0.09), 0 2px 8px -2px rgba(0, 0, 0, 0.03) !important;
+            }
+            body.devotee-portal-theme .card-header.bg-white {
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.65) 0%, rgba(var(--brand-secondary-rgb), 0.05) 100%) !important;
+                border-bottom: 1px solid rgba(var(--brand-primary-rgb), 0.07) !important;
+            }
+            body.devotee-portal-theme .card-footer.bg-white {
+                background: rgba(255, 255, 255, 0.55) !important;
+                border-top: 1px solid rgba(var(--brand-primary-rgb), 0.06) !important;
+            }
+            body.devotee-portal-theme .table {
+                --bs-table-bg: transparent;
+                --bs-table-hover-bg: rgba(var(--brand-secondary-rgb), 0.05);
+            }
+            body.devotee-portal-theme .table thead.table-light th {
+                background-color: rgba(var(--brand-primary-rgb), 0.035) !important;
+                color: #475569 !important;
+                border-bottom: 1px solid rgba(var(--brand-primary-rgb), 0.08);
+            }
+            body.devotee-portal-theme .breadcrumb.bg-white {
+                background: rgba(255, 255, 255, 0.74) !important;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(var(--brand-primary-rgb), 0.08) !important;
+            }
+            body.devotee-portal-theme .bg-light.border {
+                background: rgba(255, 255, 255, 0.65) !important;
+                border-color: rgba(var(--brand-primary-rgb), 0.08) !important;
+            }
+
+            @media (max-width: 767.98px) {
+                body.devotee-portal-theme .app-navbar {
+                    height: 58px;
+                    padding: 0 0.75rem !important;
+                }
+                body.devotee-portal-theme .app-content {
+                    padding: 0.9rem 0.75rem 1.25rem !important;
+                }
+                body.devotee-portal-theme .app-footer {
+                    padding: 0.85rem 0.75rem;
+                    font-size: 0.78rem;
+                    text-align: center;
+                }
+                body.devotee-portal-theme .card-header {
+                    flex-wrap: wrap;
+                    gap: 0.5rem;
+                }
+                body.devotee-portal-theme .dataTables_wrapper .dataTables_length,
+                body.devotee-portal-theme .dataTables_wrapper .dataTables_filter {
+                    text-align: left !important;
+                    margin-bottom: 0.5rem;
+                }
+                body.devotee-portal-theme .dataTables_wrapper .dataTables_filter input {
+                    width: 100% !important;
+                    margin-left: 0 !important;
+                }
+                body.devotee-portal-theme .breadcrumb {
+                    font-size: 0.78rem;
+                    flex-wrap: wrap;
+                }
+            }
+        </style>
+    @endif
+
     @stack('styles')
 </head>
-<body>
+<body class="{{ $isDevoteePortalView ? 'devotee-portal-theme' : '' }}">
+    @if($isDevoteePortalView)
+        @include('partials.sacred-ambient-backdrop')
+    @endif
     <div class="app-wrapper">
         <!-- Sidebar Navigation -->
         @include('partials.sidebar')

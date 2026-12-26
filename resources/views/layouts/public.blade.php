@@ -33,6 +33,21 @@
             border-bottom: 2px solid rgba(var(--brand-secondary-rgb), 0.25);
             transition: all 0.2s ease;
         }
+        .public-navbar-brand {
+            min-width: 0;
+            max-width: calc(100% - 56px);
+        }
+        .public-brand-title {
+            font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+        }
+        .public-brand-subtitle {
+            font-size: 0.7rem;
+        }
+        @media (max-width: 575.98px) {
+            .public-brand-subtitle {
+                font-size: 0.65rem;
+            }
+        }
         .public-nav-link {
             color: #334155;
             font-weight: 500;
@@ -113,21 +128,21 @@
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg public-navbar shadow-sm py-2">
             <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark text-decoration-none" href="{{ route('home') }}">
+                <a class="navbar-brand public-navbar-brand d-flex align-items-center gap-2 fw-bold text-dark text-decoration-none me-2" href="{{ route('home') }}">
                     @if(!empty($appBranding->logo_url))
-                        <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover shadow-sm" style="width: 38px; height: 38px;">
+                        <img src="{{ $appBranding->logo_url }}" alt="{{ $appBranding->software_name }}" class="rounded-circle object-fit-cover shadow-sm flex-shrink-0" style="width: 36px; height: 36px;">
                     @else
-                        <span class="temple-emblem shadow-sm" style="width: 38px; height: 38px; font-size: 1.25rem;">ॐ</span>
+                        <span class="temple-emblem shadow-sm flex-shrink-0" style="width: 36px; height: 36px; font-size: 1.15rem;">ॐ</span>
                     @endif
-                    <div class="d-flex flex-column">
-                        <span class="fs-5 lh-1 text-dark">{{ $appBranding->software_name }}</span>
-                        <small class="text-muted fw-normal" style="font-size: 0.72rem;">{{ $appBranding->software_subtitle }}</small>
+                    <div class="d-flex flex-column min-w-0">
+                        <span class="public-brand-title lh-sm text-dark text-truncate">{{ $appBranding->software_name }}</span>
+                        <small class="public-brand-subtitle text-muted fw-normal text-truncate">{{ $appBranding->software_subtitle }}</small>
                     </div>
                 </a>
 
                 <!-- Mobile Toggler -->
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#publicPortalNav" aria-controls="publicPortalNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+                <button class="navbar-toggler flex-shrink-0 border border-secondary border-opacity-25 rounded-3 p-1 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#publicPortalNav" aria-controls="publicPortalNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon" style="width: 1.25em; height: 1.25em;"></span>
                 </button>
 
                 <!-- Navigation Items -->
